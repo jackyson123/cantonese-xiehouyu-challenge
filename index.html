@@ -1,0 +1,1932 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>廣東話歇後語大挑戰</title>
+<meta name="description" content="200 句地道廣東話歇後語：出上半句，你估下半句。練習、計時挑戰、朋友對戰、闖關地圖，附粵拼、典故同例句。免費玩，唔使開帳戶。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="廣東話歇後語大挑戰">
+<meta property="og:description" content="200 句地道廣東話歇後語：出上半句，你估下半句。識幾多句，先知自己有幾「港」。免費玩，唔使開帳戶。">
+<meta property="og:image" content="/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_HK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="廣東話歇後語大挑戰">
+<meta name="twitter:description" content="200 句地道廣東話歇後語：出上半句，你估下半句。免費玩，唔使開帳戶。">
+<meta name="twitter:image" content="/og-cover.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFF6E9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17120E" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="歇後語大挑戰">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF6E9; --bg2:#FFEDD1; --card:#FFFFFF; --ink:#1E1A16; --muted:#6B5E52; --line:#EAD9BE;
+  --red:#D93A2B; --red-d:#B91F14; --teal:#0E7569; --teal-l:#E0F2EF; --amber:#FFB020; --amber-l:#FFF1C7; --green:#15803D; --shadow:0 10px 30px rgba(90,50,0,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#17120E; --bg2:#241A12; --card:#241C15; --ink:#FFF6E9; --muted:#C9B8A3; --line:#3D2F22; --teal-l:#14332E; --amber-l:#33270E; --shadow:0 10px 30px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:var(--teal)}
+button{font-family:inherit;cursor:pointer}
+.top-strip{height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,var(--amber) 28px 56px,var(--teal) 56px 84px)}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 90px}
+.hero{padding:22px 0 6px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#FFD88A;font-size:12px;font-weight:700;letter-spacing:.08em;padding:6px 12px;border-radius:999px}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:42px;line-height:1.05;margin:14px 0 6px;letter-spacing:-.02em}
+.hero h1 span{color:var(--red)}
+.hero p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.example{margin:18px auto 0;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);text-align:left;display:flex;gap:14px;align-items:center}
+.example-num{width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:26px}
+.example small{color:var(--red);font-weight:800;letter-spacing:.06em;font-size:11px}
+.example strong{display:block;font-size:19px;margin:2px 0}
+.example span{color:var(--muted);font-size:13px;line-height:1.5}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.stat b{font-size:22px;display:block;line-height:1}
+.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.section-title{font-size:18px;font-weight:900;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.section-title small{font-weight:600;color:var(--muted);font-size:12px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:16px;text-align:left;min-height:118px;position:relative;overflow:hidden}
+.mode:active{transform:scale(.98)}
+.mode .icon{font-size:28px;line-height:1}
+.mode h3{margin:8px 0 4px;font-size:17px}
+.mode p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.mode .tag{position:absolute;top:12px;right:12px;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;background:var(--amber-l);color:#92400E}
+.mode.primary{grid-column:1/-1;background:var(--teal);border-color:var(--teal);color:#fff}
+.mode.primary p{color:#CFF5EE}
+.mode.primary .tag{background:#fff;color:var(--teal)}
+.daily-banner{margin-top:12px;background:linear-gradient(135deg,#FFF1C7,#FFE4A3);border:1.5px dashed #D97706;border-radius:20px;padding:16px;color:#451A03}
+@media(prefers-color-scheme:dark){.daily-banner{background:#2A1F0A;color:#FFE9A8;border-color:#92400E}}
+.daily-banner h3{margin:0 0 4px;font-size:16px}
+.daily-banner p{margin:0;font-size:13px;line-height:1.6;opacity:.85}
+.daily-banner button{margin-top:10px;background:#1E1A16;color:#fff;border:none;border-radius:999px;padding:10px 16px;font-weight:800;min-height:44px}
+.view{display:none}
+.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;gap:10px;flex-wrap:wrap}
+.pill{background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.pill.red{background:var(--red);color:#fff;border-color:var(--red)}
+.timerbar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0 14px}
+.timerbar i{display:block;height:100%;background:var(--teal);transition:width .3s linear;border-radius:999px}
+.timerbar i.warn{background:var(--red)}
+.qcard{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:22px 18px;box-shadow:var(--shadow)}
+.qcard .label{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--teal)}
+.qtext{font-family:"Noto Serif TC",serif;font-size:32px;line-height:1.3;font-weight:900;margin:10px 0 4px}
+.qtext em{font-style:normal;color:var(--red)}
+.qhint{color:var(--muted);font-size:14px}
+.choices{display:grid;gap:10px;margin-top:16px}
+.choice{width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;font-size:17px;font-weight:700;min-height:58px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.choice:active{transform:scale(.99)}
+.choice.correct{background:#DCFCE7;border-color:#16A34A;color:#14532D}
+.choice.wrong{background:#FEE2E2;border-color:#DC2626;color:#7F1D1D}
+.choice.dim{opacity:.55}
+.feedback{margin-top:14px;border-radius:16px;padding:16px;line-height:1.6;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:#DCFCE7;color:#14532D;border:1px solid #86EFAC}
+.feedback.no{background:#FEF3C7;color:#451A03;border:1px solid #FCD34D}
+.feedback b{font-size:16px}
+.feedback p{margin:6px 0 0;font-size:14px}
+.btn{width:100%;border:none;border-radius:999px;padding:15px;font-size:16px;font-weight:900;min-height:52px;margin-top:12px}
+.btn-red{background:var(--red);color:#fff}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.turn-banner{text-align:center;padding:28px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:24px}
+.turn-banner .avatar{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:36px;color:#fff}
+.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.scoreboard div{border-radius:16px;padding:14px;text-align:center;border:1.5px solid var(--line);background:var(--card)}
+.scoreboard div.active{border-color:var(--red);box-shadow:0 0 0 3px rgba(217,58,43,.15)}
+.scoreboard b{font-size:28px}
+.search{width:100%;padding:14px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:16px;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1.5px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;min-height:38px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gal{display:grid;gap:10px}
+.gal-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;width:100%}
+.gal-item strong{font-size:16px}
+.gal-item .ans{color:var(--red);font-weight:800}
+.gal-item p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.6;display:none}
+.gal-item.open p{display:block}
+.result{text-align:center;padding:10px 0}
+.result .big{font-size:56px}
+.result h2{font-size:28px;margin:6px 0}
+.result p{color:var(--muted);line-height:1.6}
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:calc(100% - 24px);max-width:640px;background:var(--ink);color:#fff;border-radius:999px;padding:6px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:4px;z-index:20;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.bottom-nav button{background:transparent;border:none;color:#D6CFC6;padding:10px 4px;border-radius:999px;font-size:12px;font-weight:700;min-height:44px;line-height:1.2}
+.bottom-nav button.on{background:#fff;color:#111}
+.bottom-nav button span{display:block;font-size:18px;line-height:1}
+.note{font-size:12px;color:var(--muted);text-align:center;line-height:1.6;margin-top:16px}
+.qtools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tool-btn{flex:1;min-width:70px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 6px;font-size:13px;font-weight:800;min-height:44px}
+.tool-btn.on{background:var(--amber-l);border-color:var(--amber)}
+.hint-reveal{margin-top:10px;background:var(--amber-l);border:1px dashed #D97706;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:700;display:none;line-height:1.6}
+.hint-reveal.show{display:block}
+.voice-status{font-size:13px;color:var(--teal);font-weight:700;margin-top:8px;display:none;line-height:1.6}
+.levels{display:grid;gap:10px}
+.level{display:flex;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:left;width:100%;color:var(--ink)}
+.level.locked{opacity:.55}
+.level .lv-num{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;background:var(--teal);color:#fff}
+.level.locked .lv-num{background:var(--muted)}
+.level h4{margin:0 0 2px;font-size:16px}
+.level p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.level .lv-state{margin-left:auto;font-size:20px}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.badge{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.badge .b-icon{font-size:34px}
+.badge h4{margin:6px 0 2px;font-size:15px}
+.badge p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.badge.locked{opacity:.5;filter:grayscale(1)}
+.streak-card{background:linear-gradient(135deg,#FFF1C7,#FFE4A3);border:1.5px solid #D97706;border-radius:16px;padding:14px 16px;color:#451A03;display:flex;gap:14px;align-items:center;margin-top:12px}
+@media(prefers-color-scheme:dark){.streak-card{background:#2A1F0A;color:#FFE9A8}}
+.streak-card .flame{font-size:36px}
+.streak-card b{font-size:20px}
+.form label{display:block;font-size:13px;font-weight:800;margin:12px 0 6px}
+.form input,.form textarea,.form select{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:16px;color:var(--ink);font-family:inherit}
+.fav-btn{background:none;border:none;font-size:20px;padding:2px 4px;line-height:1;cursor:pointer}
+.list-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.list-item strong{font-size:16px}
+.list-item .ans{color:var(--red);font-weight:800}
+.list-item p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+.mini-btn{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;min-height:36px;color:var(--ink)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;z-index:50;display:none;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+.share-wrap{text-align:center}
+.share-wrap img{max-width:100%;border-radius:16px;border:1.5px solid var(--line)}
+.gal-item{cursor:pointer}
+.jyut{font-size:13px;color:var(--teal);font-weight:600;letter-spacing:.02em;margin-top:3px}
+.qjyut{font-size:15px;color:var(--teal);font-weight:600;margin-top:2px;min-height:20px}
+.extra-box{display:block;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(128,110,80,.45);font-size:13.5px;line-height:1.7;text-align:left}
+.extra-box .ex-k{font-weight:800;color:var(--red);font-size:12px;letter-spacing:.04em}
+.missions{margin-top:12px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.missions h3{margin:0 0 2px;font-size:16px}
+.missions .sub{color:var(--muted);font-size:12.5px;margin:0 0 6px;line-height:1.6}
+.mission{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
+.mission .m-icon{font-size:22px;flex:0 0 30px;text-align:center}
+.mission .m-body{flex:1;min-width:0}
+.mission .m-name{font-weight:700;font-size:14px}
+.mission .m-bar{height:7px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:5px}
+.mission .m-bar i{display:block;height:100%;background:var(--amber);border-radius:999px}
+.mission .m-prog{font-size:11.5px;color:var(--muted);margin-top:3px}
+.mission .m-reward{font-weight:900;font-size:13px;color:#92400E;background:var(--amber-l);border-radius:999px;padding:5px 10px;flex:0 0 auto}
+.mission.done .m-name{color:var(--teal)}
+.mission.done .m-reward{background:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.missions h3 span{color:#FFD88A!important}.mission .m-reward{color:#FFD88A}}
+.tool-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
+.tool-card h3{margin:0 0 4px;font-size:16px}
+.tool-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+#print-sheet{display:none}
+.ps-meta{display:flex;gap:26px;font-size:14px;margin:10px 0 16px;flex-wrap:wrap}
+.ps-q{margin:0 0 20px;font-size:16px;line-height:1.9}
+.ps-line{border-bottom:1.5px solid #999;height:24px}
+.ps-jyut{color:#444;font-size:12.5px}
+.ps-key p{font-size:14px;line-height:1.8;margin:0 0 10px}
+.ps-foot{font-size:12px;color:#555;margin-top:18px}
+.paper{background:#fff;color:#000;border-radius:10px;padding:22px 18px;box-shadow:var(--shadow);margin-top:14px}
+.paper h1{font-size:23px;margin:0 0 4px;color:#000}
+.paper .ps-key{border-top:2px dashed #bbb;margin-top:26px;padding-top:16px}
+@media print{
+  body{background:#fff!important}
+  .top-strip,.wrap,.bottom-nav,.toast{display:none!important}
+  #print-sheet{display:block!important;color:#000;padding:8px}
+  #print-sheet h1{font-size:24px;margin:0 0 4px}
+  #print-sheet .ps-q{page-break-inside:avoid}
+  #print-sheet .ps-key{page-break-before:always}
+}
+.api-off{background:var(--card);border:1.5px dashed var(--line);border-radius:16px;padding:16px;line-height:1.7;font-size:14px}
+.api-wait{color:var(--muted);text-align:center;padding:18px;font-size:14px;line-height:1.6}
+.board-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.board-row .rk{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--amber-l);color:#92400E;display:grid;place-items:center;font-weight:900;font-size:17px}
+.board-row .who{flex:1;min-width:0}
+.board-row .who b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board-row .who span{font-size:12px;color:var(--muted)}
+.board-row .sc{font-size:22px;font-weight:900;color:var(--red);flex:0 0 auto}
+.board-row .sc small{display:block;font-size:11px;color:var(--muted);font-weight:700;text-align:right}
+.stat-row{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-top:1px dashed var(--line);font-size:14px;line-height:1.6}
+.stat-row b{flex:0 0 auto}
+.hard-row{padding:10px 2px;border-top:1px dashed var(--line);font-size:14px;line-height:1.6}
+.hard-row .hr-top{display:flex;justify-content:space-between;gap:10px}
+.hard-row .hr-rate{font-weight:900;color:var(--red);flex:0 0 auto}
+.modal{position:fixed;inset:0;background:rgba(20,12,4,.55);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:14px}
+.modal-card{background:var(--card);color:var(--ink);border-radius:22px;padding:20px 18px;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;box-shadow:var(--shadow)}
+.modal-card h3{margin:0 0 4px;font-size:19px}
+.codebox{background:#1E1A16;color:#FFE9A8;border-radius:12px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-all;margin-top:10px}
+.api-list{margin:8px 0 0;padding:0;list-style:none}
+.api-list li{padding:9px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.6}
+.api-list code{background:var(--amber-l);color:#92400E;border-radius:6px;padding:1px 7px;font-size:12.5px;font-weight:700}
+@media(max-width:380px){.hero h1{font-size:34px}.qtext{font-size:26px}.modes{grid-template-columns:1fr}.mode.primary{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="top-strip"></div>
+<div class="wrap">
+
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hero-badge">✦ 免費玩 · 唔使開帳戶 · 全廣東話</div>
+      <h1>廣東話<br><span>歇後語</span>大挑戰</h1>
+      <p>出上半句，你估下半句。<br>識幾多句，先知自己有幾「港」。</p>
+      <div class="example">
+        <div class="example-num">🐭</div>
+        <div><small>試玩一題 · 經典例子</small><strong>老鼠拉龜 —— ？</strong><span>答案係「唔知點入手」：隻龜無從落手，形容件事唔知點開始好。</span></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stat-total">200</b><span>收錄歇後語</span></div>
+      <div class="stat"><b id="stat-best">—</b><span>今次最高分</span></div>
+      <div class="stat"><b id="stat-streak">0</b><span>最勁連對</span></div>
+    </div>
+
+    <div class="streak-card">
+      <div class="flame">🔥</div>
+      <div><b id="streak-days">連勝 0 日</b><div style="font-size:13px;opacity:.85">每日嚟玩一次，keep 住條連勝鏈，儲埋成就徽章！</div></div>
+      <div style="margin-left:auto;text-align:center;flex:0 0 auto"><div style="font-size:22px" id="streak-badges">🏅 0</div><div style="font-size:11px;opacity:.8">已解鎖徽章</div></div>
+    </div>
+
+    <div class="missions" id="missions-panel">
+      <h3>⭐ 今日任務 <span style="float:right;font-size:13px;color:#92400E;background:var(--amber-l);padding:3px 10px;border-radius:999px">星星總數 <span id="star-total">0</span></span></h3>
+      <p class="sub">每日 3 個小任務，完成賺星星，聽日自動換新任務。</p>
+      <div id="mission-list"></div>
+    </div>
+
+    <div class="section-title">揀個模式開波 <small>撳一下即玩</small></div>
+    <div class="modes">
+      <button class="mode primary" onclick="startGame('practice')">
+        <span class="tag">新手啱玩</span><div class="icon">🎯</div><h3>練習模式 · 10 題</h3><p>唔計時，慢慢諗。每題答完即刻睇解釋，學埋意思。</p>
+      </button>
+      <button class="mode" onclick="startGame('weekly')">
+        <span class="tag">每週</span><div class="icon">🏆</div><h3>每週挑戰賽</h3><p id="weekly-desc">逢星期一換新題組，10 題限時 120 秒，挑戰本週最佳成績。</p>
+      </button>
+      <button class="mode" onclick="startGame('timed')">
+        <span class="tag">60 秒</span><div class="icon">⏱️</div><h3>計時挑戰</h3><p>60 秒鬥快鬥多，答啱加分，睇你手快定腦快。</p>
+      </button>
+      <button class="mode" onclick="startGame('battle')">
+        <span class="tag">2 人</span><div class="icon">👥</div><h3>朋友對戰</h3><p>一部手機輪住玩，10 題分高下，輸咗請飲檸茶。</p>
+      </button>
+      <button class="mode" onclick="showView('gallery')">
+        <div class="icon">📖</div><h3>歇後語圖鑑</h3><p>200 句任你查，撳開睇答案同意思，仲可以朗讀同收藏。</p>
+      </button>
+      <button class="mode" onclick="startGame('hard')">
+        <span class="tag">高手</span><div class="icon">🔥</div><h3>高手亂鬥</h3><p>專揀刁鑽冷門題，老香港都未必識晒。</p>
+      </button>
+      <button class="mode" onclick="showView('cats')">
+        <div class="icon">🗂️</div><h3>分類挑戰</h3><p>日常、諧音趣怪、動物、人物典故，揀一類專攻 10 題。</p>
+      </button>
+      <button class="mode" onclick="showView('levels')">
+        <span class="tag">闖關</span><div class="icon">🗺️</div><h3>闖關地圖</h3><p>6 大關一關關打上去，過關解鎖新題包，衝埋大師寶座。</p>
+      </button>
+      <button class="mode" onclick="showView('wrong')">
+        <div class="icon">📕</div><h3>錯題本</h3><p>答錯嘅題自動收埋，隨時重溫練習，唔再錯第二次。</p>
+      </button>
+      <button class="mode" onclick="showView('favs')">
+        <div class="icon">⭐</div><h3>收藏夾</h3><p>收藏鍾意嘅歇後語，隨時返嚟睇，仲可以朗讀出嚟。</p>
+      </button>
+      <button class="mode" onclick="showView('badges')">
+        <div class="icon">🏅</div><h3>成就徽章</h3><p>儲徽章、keep 每日連勝，睇下自己解鎖咗幾多個。</p>
+      </button>
+      <button class="mode" onclick="showView('custom')">
+        <div class="icon">✍️</div><h3>自訂題目</h3><p>自己加歇後語入題庫，題庫越玩越大，仲可以開自訂挑戰。</p>
+      </button>
+      <button class="mode" onclick="showView('tools')">
+        <div class="icon">🧰</div><h3>工具箱</h3><p>離線安裝、進度備份匯出／匯入、家長打印練習紙，全部喺呢度。</p>
+      </button>
+      <button class="mode" onclick="showView('board')">
+        <span class="tag">全球</span><div class="icon">🌍</div><h3>全球排行榜</h3><p>計時挑戰同闖關嘅分數可以上傳，同全球玩家比一比，睇下頭 10 名係邊個。</p>
+      </button>
+      <button class="mode" onclick="showView('stats')">
+        <div class="icon">📊</div><h3>玩法統計</h3><p>總遊玩次數、各模式人氣、同答錯率最高嘅 10 題，一眼睇晒。</p>
+      </button>
+    </div>
+
+    <div class="daily-banner">
+      <h3>📅 每日一題 · <span id="daily-date"></span></h3>
+      <p id="daily-preview">今日嗰題已經準備好，答啱會有專屬評語。每日只出一題，過咗今日就換新題。</p>
+      <button onclick="startGame('daily')">挑戰今日一題 →</button>
+    </div>
+
+    <div class="section-title">點玩？</div>
+    <div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;line-height:1.8;font-size:14px">
+      1. 睇上半句，例如「盲公食湯丸 ——」<br>
+      2. 喺 4 個答案入面揀下半句<br>
+      3. 答完即刻知啱唔啱，仲有意思解釋<br>
+      4. 連對愈多，分數愈高，衝連對紀錄！
+    </div>
+    <p class="note">全部題目都係地道廣東話歇後語，附意思解釋。<br>同屋企人、小朋友一齊玩，邊玩邊學廣東話。</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="view-quiz" class="view">
+    <div class="quiz-head">
+      <span class="pill" id="quiz-mode-label">練習模式</span>
+      <span class="pill" id="quiz-progress">第 1 / 10 題</span>
+      <span class="pill red" id="quiz-timer" style="display:none">⏱ 60 秒</span>
+      <span class="pill" id="quiz-score">分數 0</span>
+    </div>
+    <div id="battle-board" class="scoreboard" style="display:none">
+      <div id="p1-box"><div style="font-size:22px">🔴 阿強</div><b id="p1-score">0</b><div style="font-size:12px;color:var(--muted)">玩家一</div></div>
+      <div id="p2-box"><div style="font-size:22px">🔵 阿美</div><b id="p2-score">0</b><div style="font-size:12px;color:var(--muted)">玩家二</div></div>
+    </div>
+    <div class="timerbar" id="timerbar-wrap" style="display:none"><i id="timerbar" style="width:100%"></i></div>
+
+    <div id="turn-screen" class="turn-banner" style="display:none">
+      <div class="avatar" id="turn-avatar" style="background:var(--red)">🔴</div>
+      <h2 id="turn-title" style="margin:0 0 6px">輪到阿強</h2>
+      <p style="color:var(--muted);margin:0 0 6px" id="turn-sub">將部手機交俾阿強，準備好就撳開始。</p>
+      <button class="btn btn-red" onclick="confirmTurn()">我係佢，開始答題</button>
+    </div>
+
+    <div id="quiz-main">
+      <div class="qcard">
+        <div class="label" id="q-cat">歇後語 · 估下半句</div>
+        <div class="qtext" id="q-text">老鼠拉龜 <em>—— ？</em></div>
+        <div class="qjyut" id="q-jyut"></div>
+        <div class="qhint" id="q-hint">諗下個畫面，再揀最啱嘅下半句。</div>
+        <div class="qtools">
+          <button class="tool-btn" id="btn-speak" onclick="speakCurrent()">🔊 朗讀</button>
+          <button class="tool-btn" id="btn-hint" onclick="useHint()">💡 提示</button>
+          <button class="tool-btn" id="btn-voice" onclick="startVoice()">🎤 語音答</button>
+          <button class="tool-btn" id="btn-fav" onclick="toggleFavCurrent()">☆ 收藏</button>
+          <button class="tool-btn" onclick="if(state.cur)openReport(state.cur)">🚩 報錯</button>
+        </div>
+        <div class="hint-reveal" id="hint-reveal"></div>
+        <div class="voice-status" id="voice-status"></div>
+        <div class="choices" id="choices"></div>
+        <div class="feedback" id="feedback"></div>
+        <button class="btn btn-teal" id="next-btn" style="display:none" onclick="nextQuestion()">下一題 →</button>
+      </div>
+      <button class="btn btn-ghost" onclick="quitGame()">← 唔玩住，返主頁</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="view-result" class="view">
+    <div class="result">
+      <div class="big" id="result-emoji">🏆</div>
+      <h2 id="result-title">犀利！</h2>
+      <p id="result-desc"></p>
+      <div class="stats" style="margin-top:16px">
+        <div class="stat"><b id="r-score">0</b><span>總分</span></div>
+        <div class="stat"><b id="r-correct">0</b><span>答啱</span></div>
+        <div class="stat"><b id="r-streak">0</b><span>最高連對</span></div>
+      </div>
+      <div id="battle-result" style="display:none;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:8px;line-height:1.7"></div>
+      <button class="btn btn-red" onclick="restartLast()">再玩一次</button>
+      <button class="btn btn-teal" onclick="makeShareCard()">📸 生成成績圖卡 · 分享去 WhatsApp / IG</button>
+      <div id="share-area" class="share-wrap" style="display:none;margin-top:14px"></div>
+      <div id="upload-panel" style="display:none;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;text-align:left">
+        <h3 style="margin:0 0 4px;font-size:16px">🌍 上傳分數去全球排行榜</h3>
+        <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.6">呢個模式（計時挑戰／闖關）嘅分數可以上傳，同全球玩家一齊排。只需要一個暱稱，唔會收集其他個人資料。</p>
+        <div id="upload-form">
+          <label for="lb-name" style="display:block;font-size:13px;font-weight:800;margin:12px 0 6px">暱稱</label>
+          <input id="lb-name" maxlength="16" placeholder="例如：歇後語阿強" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;color:var(--ink);font-family:inherit">
+          <button class="btn btn-red" onclick="uploadScore()">⬆️ 上傳 <span id="upload-score-num">0</span> 分</button>
+        </div>
+        <p id="upload-status" style="display:none;margin:12px 0 0;font-size:14px;line-height:1.6"></p>
+      </div>
+      <button class="btn btn-teal" onclick="showView('home')">返主頁揀其他模式</button>
+      <button class="btn btn-ghost" onclick="showView('gallery')">去圖鑑溫書 📖</button>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="view-gallery" class="view">
+    <div style="padding-top:20px">
+      <h2 style="margin:0 0 4px;font-size:26px">歇後語圖鑑</h2>
+      <p style="color:var(--muted);margin:0 0 12px;font-size:14px;line-height:1.6">共 <b id="gal-count">200</b> 句。撳任何一句，展開答案同意思；撳 ⭐ 可以收藏，撳 🔊 有廣東話朗讀。</p>
+      <input class="search" id="gal-search" placeholder="🔍 搜尋，例如：老鼠、和尚、心中有數…" oninput="renderGallery()">
+      <div class="chips" id="gal-chips">
+        <button class="chip on" data-cat="all" onclick="setCat(this)">全部</button>
+        <button class="chip" data-cat="日常" onclick="setCat(this)">日常</button>
+        <button class="chip" data-cat="諧音" onclick="setCat(this)">諧音趣怪</button>
+        <button class="chip" data-cat="動物" onclick="setCat(this)">動物</button>
+        <button class="chip" data-cat="人物" onclick="setCat(this)">人物典故</button>
+      </div>
+      <div class="gal" id="gal-list"></div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="view-cats" class="view">
+    <div style="padding-top:20px">
+      <h2 style="margin:0 0 4px;font-size:26px">分類挑戰 🗂️</h2>
+      <p style="color:var(--muted);margin:0 0 14px;font-size:14px;line-height:1.6">揀一個分類，隨機抽 10 題專攻。邊類最弱，一玩就知。</p>
+      <div class="modes" id="cat-list"></div>
+      <button class="btn btn-ghost" onclick="showView('home')">← 返主頁</button>
+    </div>
+  </section>
+
+  <!-- LEVELS -->
+  <section id="view-levels" class="view">
+    <div style="padding-top:20px">
+      <h2 style="margin:0 0 4px;font-size:26px">闖關地圖 🗺️</h2>
+      <p style="color:var(--muted);margin:0 0 14px;font-size:14px;line-height:1.6">一關關打上去，達到過關分數就解鎖下一關新題包。打爆 6 關，你就係歇後語大師！</p>
+      <div class="levels" id="level-list"></div>
+      <button class="btn btn-ghost" onclick="showView('home')">← 返主頁</button>
+    </div>
+  </section>
+
+  <!-- WRONG BOOK -->
+  <section id="view-wrong" class="view">
+    <div style="padding-top:20px">
+      <h2 style="margin:0 0 4px;font-size:26px">錯題本 📕</h2>
+      <p style="color:var(--muted);margin:0 0 14px;font-size:14px;line-height:1.6">答錯過嘅題會自動收嚟呢度，而家有 <b id="wrong-count">0</b> 題。識咗嗰題可以移出錯題本。</p>
+      <button class="btn btn-red" id="btn-wrong-start" style="display:none;margin:0 0 14px" onclick="startGame('wrong')">開始重溫練習 →</button>
+      <div id="wrong-list"></div>
+      <button class="btn btn-ghost" onclick="clearWrong()">清空錯題本</button>
+      <button class="btn btn-ghost" onclick="showView('home')">← 返主頁</button>
+    </div>
+  </section>
+
+  <!-- FAVORITES -->
+  <section id="view-favs" class="view">
+    <div style="padding-top:20px">
+      <h2 style="margin:0 0 4px;font-size:26px">收藏夾 ⭐</h2>
+      <p style="color:var(--muted);margin:0 0 14px;font-size:14px;line-height:1.6">你收藏嘅歇後語全部喺呢度，隨時返嚟睇，仲可以朗讀出嚟同朋友分享。</p>
+      <div id="fav-list"></div>
+      <button class="btn btn-ghost" onclick="showView('home')">← 返主頁</button>
+    </div>
+  </section>
+
+  <!-- BADGES -->
+  <section id="view-badges" class="view">
+    <div style="padding-top:20px">
+      <h2 style="margin:0 0 4px;font-size:26px">成就徽章 🏅</h2>
+      <p style="color:var(--muted);margin:0 0 12px;font-size:14px;line-height:1.6">已解鎖 <b id="badge-count">0</b> 個徽章。</p>
+      <div class="streak-card" style="margin:0 0 14px">
+        <div class="flame">🔥</div>
+        <div><b>每日連勝 <span id="badge-streak">0</span> 日</b><div style="font-size:13px;opacity:.85">每日嚟玩最少一場，連勝就唔會斷。斷咗就要由 1 日重新計過。</div></div>
+      </div>
+      <div class="badges" id="badge-list"></div>
+      <button class="btn btn-ghost" onclick="showView('home')">← 返主頁</button>
+    </div>
+  </section>
+
+  <!-- CUSTOM -->
+  <section id="view-custom" class="view">
+    <div style="padding-top:20px">
+      <h2 style="margin:0 0 4px;font-size:26px">自訂題目 ✍️</h2>
+      <p style="color:var(--muted);margin:0 0 6px;font-size:14px;line-height:1.6">識得啲題庫冇嘅歇後語？加落嚟啦！自訂題目會混入練習、計時等模式一齊玩。</p>
+      <p id="custom-note" style="color:var(--muted);margin:0 0 6px;font-size:13px"></p>
+      <button class="btn btn-red" id="btn-custom-start" style="display:none;margin:6px 0 4px" onclick="startGame('custom')">開自訂挑戰 →</button>
+      <div class="form" style="background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:6px 16px 16px;margin-top:10px">
+        <label for="cf-q">上半句</label>
+        <input id="cf-q" placeholder="例如：老鼠拉龜">
+        <label for="cf-a">下半句（答案）</label>
+        <input id="cf-a" placeholder="例如：唔知點入手">
+        <label for="cf-m">意思解釋</label>
+        <textarea id="cf-m" rows="3" placeholder="解釋下呢句點解咁講、咩意思…"></textarea>
+        <label for="cf-c">分類</label>
+        <select id="cf-c">
+          <option value="日常">日常</option>
+          <option value="諧音">諧音趣怪</option>
+          <option value="動物">動物</option>
+          <option value="人物">人物典故</option>
+        </select>
+        <button class="btn btn-teal" onclick="addCustom()">＋ 加入題庫</button>
+      </div>
+      <h3 style="margin:20px 0 10px;font-size:17px">我加嘅題目</h3>
+      <div id="custom-list"></div>
+      <button class="btn btn-ghost" onclick="showView('home')">← 返主頁</button>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="view-tools" class="view">
+    <div style="padding-top:20px">
+      <h2 style="margin:0 0 4px;font-size:26px">工具箱 🧰</h2>
+      <p style="color:var(--muted);margin:0 0 6px;font-size:14px;line-height:1.6">離線安裝、進度備份、打印練習紙，一次過搞掂。</p>
+
+      <div class="tool-card">
+        <h3>📲 離線安裝 · 加到主畫面</h3>
+        <p id="install-desc">將遊戲加到手機主畫面，好似 app 咁一撳就開，冇網絡都玩得。</p>
+        <button class="btn btn-red" id="btn-install" style="margin-top:12px" onclick="installApp()">📲 加到主畫面</button>
+        <p id="install-how" style="display:none;margin-top:10px">撳瀏覽器嘅選單（⋮）或者分享掣，揀「加到主畫面」／「安裝應用程式」。加完之後，主畫面會多咗個紅色「歇」字圖示，撳入去就玩得，離線都得。</p>
+      </div>
+
+      <div class="tool-card">
+        <h3>💾 進度備份 · 匯出／匯入</h3>
+        <p>將分數、連勝、徽章、收藏、錯題、自訂題目同星星打包成一個 JSON 檔。換手機嗰陣，喺新機匯入返就得，進度唔會唔見。</p>
+        <button class="btn btn-teal" style="margin-top:12px" onclick="exportBackup()">⬇️ 匯出備份 JSON</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('import-file').click()">⬆️ 匯入備份 JSON</button>
+        <input type="file" id="import-file" accept=".json,application/json" style="display:none" onchange="importBackup(this)">
+      </div>
+
+      <div class="tool-card">
+        <h3>🖨️ 家長打印練習紙</h3>
+        <p>一鍵生成測驗卷：上半句加空白線，俾小朋友寫下半句；最後一頁附答案、意思同例句，方便家長對答案。生成後可以下載練習紙檔案，用瀏覽器開嚟列印。</p>
+        <label style="display:block;font-size:13px;font-weight:800;margin:12px 0 6px" for="ps-cat">題目分類</label>
+        <select id="ps-cat" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:16px;color:var(--ink);font-family:inherit">
+          <option value="all">全部（隨機抽）</option>
+          <option value="日常">日常</option>
+          <option value="諧音">諧音趣怪</option>
+          <option value="動物">動物</option>
+          <option value="人物">人物典故</option>
+        </select>
+        <label style="display:block;font-size:13px;font-weight:800;margin:12px 0 6px" for="ps-count">題數</label>
+        <select id="ps-count" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:16px;color:var(--ink);font-family:inherit">
+          <option value="10">10 題</option>
+          <option value="20" selected>20 題</option>
+        </select>
+        <button class="btn btn-red" style="margin-top:12px" onclick="makeWorksheet()">🖨️ 生成練習紙</button>
+      </div>
+
+      <div class="tool-card">
+        <h3>👨‍💻 開發者 · 題庫公開 API</h3>
+        <p>成個 200 題題庫公開俾任何人免費使用：一個 JSON 檔就攞到晒，每題有齊上半句、下半句、意思、分類、難度、粵拼、典故同例句。自己寫 app、做教材、做研究都得，註明出處就得。</p>
+        <a class="btn btn-teal" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:12px" href="assets/questions.json" download="questions.json">⬇️ 下載 questions.json（200 題）</a>
+        <a class="btn btn-ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="assets/questions.json" target="_blank" rel="noopener">👀 直接開嚟睇</a>
+        <p style="margin-top:12px">喺程式入面攞題庫（網頁部署後，將網址換成你嘅域名）：</p>
+        <div class="codebox">fetch('assets/questions.json')
+  .then(r =&gt; r.json())
+  .then(d =&gt; console.log(d.count, d.questions))</div>
+        <p style="margin-top:12px">每題欄位：<b>question</b> 上半句 · <b>answer</b> 下半句 · <b>meaning</b> 意思 · <b>category</b> 分類 · <b>difficulty</b> 難度（1–3）· <b>jyutping</b> 粵拼（分上／下半句）· <b>origin</b> 典故 · <b>example</b> 例句。</p>
+        <p style="margin-top:14px"><b>線上服務 API</b>（部署後端之後先用到；未部署嗰陣，遊戲照玩，相關功能會顯示「未連線」）：</p>
+        <ul class="api-list">
+          <li><code>GET /api/leaderboard</code> 全球排行榜頭 10 名；<code>POST /api/leaderboard</code> 用暱稱上傳分數（計時挑戰／闖關）。</li>
+          <li><code>POST /api/report</code> 報錯通道：送出題目、錯誤類型（錯字／錯答案／錯解釋）同補充說明。</li>
+          <li><code>GET /api/daily</code> 當日每日一題，同一日全球玩家同一題；攞唔到嗰陣遊戲會自動用本地日期種子做後備。</li>
+          <li><code>GET /api/stats</code> 玩法統計；<code>POST /api/stats</code> 每場完結時送出嗰場嘅模式、答題數同錯題。</li>
+        </ul>
+      </div>
+
+      <button class="btn btn-ghost" onclick="showView('home')">← 返主頁</button>
+    </div>
+  </section>
+
+  <!-- PRINT PREVIEW -->
+  <section id="view-print" class="view">
+    <div style="padding-top:20px">
+      <h2 style="margin:0 0 4px;font-size:26px">練習紙 🖨️</h2>
+      <p style="color:var(--muted);margin:0 0 6px;font-size:14px;line-height:1.6">練習紙已經生成好，下面係預覽。下載練習紙檔案之後，用瀏覽器開嚟撳列印就印到；用電腦瀏覽器開住呢一版直接列印，印出嚟都只會有練習紙。</p>
+      <button class="btn btn-red" onclick="downloadWorksheet()">⬇️ 下載練習紙（HTML 檔）</button>
+      <button class="btn btn-ghost" onclick="showView('tools')">← 返工具箱</button>
+      <div class="paper" id="print-preview"></div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section id="view-board" class="view">
+    <div style="padding-top:20px">
+      <h2 style="margin:0 0 4px;font-size:26px">全球排行榜 🌍</h2>
+      <p style="color:var(--muted);margin:0 0 14px;font-size:14px;line-height:1.6">全球玩家喺計時挑戰同闖關模式上傳嘅最高分，頭 10 名喺晒呢度。玩完一場計時挑戰或者闖關，喺結果頁入個暱稱就可以上傳。</p>
+      <div id="board-list"></div>
+      <div id="board-note" class="api-off" style="display:none"></div>
+      <button class="btn btn-red" onclick="startGame('timed')">⏱️ 即刻玩計時挑戰上榜</button>
+      <button class="btn btn-ghost" onclick="showView('home')">← 返主頁</button>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="view-stats" class="view">
+    <div style="padding-top:20px">
+      <h2 style="margin:0 0 4px;font-size:26px">玩法統計 📊</h2>
+      <p style="color:var(--muted);margin:0 0 14px;font-size:14px;line-height:1.6">全部玩家嘅遊玩數據：玩咗幾多場、答咗幾多題、邊個模式最受歡迎、同邊 10 題最考起人。</p>
+      <div id="stats-body"></div>
+      <button class="btn btn-ghost" onclick="showView('home')">← 返主頁</button>
+    </div>
+  </section>
+
+</div>
+
+<div id="print-sheet"></div>
+
+<!-- REPORT MODAL -->
+<div class="modal" id="report-modal" role="dialog" aria-modal="true" aria-label="報錯">
+  <div class="modal-card">
+    <h3>🚩 報錯</h3>
+    <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">發現呢題有問題？話俾我哋知邊度錯，我哋會核對修正。</p>
+    <p style="margin:12px 0 0;font-size:16px"><b id="report-q"></b></p>
+    <div id="report-form">
+      <div class="chips" style="margin:14px 0 4px">
+        <button class="chip rep-chip on" onclick="setReportType(this,'錯字')">錯字</button>
+        <button class="chip rep-chip" onclick="setReportType(this,'錯答案')">錯答案</button>
+        <button class="chip rep-chip" onclick="setReportType(this,'錯解釋')">錯解釋</button>
+        <button class="chip rep-chip" onclick="setReportType(this,'其他')">其他</button>
+      </div>
+      <label for="report-note" style="display:block;font-size:13px;font-weight:800;margin:10px 0 6px">補充說明（可留空）</label>
+      <textarea id="report-note" rows="3" placeholder="例如：個答案應該係「不識好人心」，唔係「唔識好人心」…" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;color:var(--ink);font-family:inherit"></textarea>
+      <button class="btn btn-red" onclick="submitReport()">送出報錯</button>
+      <button class="btn btn-ghost" onclick="closeReport()">取消</button>
+    </div>
+    <p id="report-status" style="display:none;margin:14px 0 0;font-size:14.5px;line-height:1.7"></p>
+    <button class="btn btn-teal" id="report-close2" style="display:none" onclick="closeReport()">好，返去繼續玩</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<nav class="bottom-nav">
+  <button id="nav-home" class="on" onclick="showView('home')"><span>🏠</span>主頁</button>
+  <button id="nav-practice" onclick="startGame('practice')"><span>🎯</span>練習</button>
+  <button id="nav-levels" onclick="showView('levels')"><span>🗺️</span>闖關</button>
+  <button id="nav-gallery" onclick="showView('gallery')"><span>📖</span>圖鑑</button>
+  <button id="nav-badges" onclick="showView('badges')"><span>🏅</span>成就</button>
+</nav>
+
+<script>
+const DATA=[
+{q:"老鼠拉龜",a:"唔知點入手",m:"隻龜個殼又圓又滑，老鼠想拉都無從落手。形容件事唔知點開始、無從入手。",c:"動物",d:1},
+{q:"盲公食湯丸",a:"心中有數",m:"盲公雖然睇唔到，但食落肚自然知有幾多粒。比喻心入面好清楚、自己有數。",c:"日常",d:1},
+{q:"黃皮樹了哥",a:"唔熟唔食",m:"了哥鳥只食熟透嘅黃皮。引申為只做熟人生意，或者只揀相熟嘅人落手。",c:"動物",d:2},
+{q:"屎坑關刀",a:"文又唔得，武又唔得",m:"關刀跌落屎坑，拎嚟舞又污糟、寫字又唔得。形容兩頭唔到岸，咩都唔掂。",c:"日常",d:2},
+{q:"阿崩叫狗",a:"越叫越走",m:"無牙嘅阿崩叫狗，狗唔理佢仲走遠啲。形容叫極都唔聽，越叫越反抗。",c:"動物",d:1},
+{q:"老鼠入風箱",a:"兩頭受氣",m:"老鼠入咗風箱，兩邊都吹住，受兩邊氣。比喻夾喺中間，兩邊都受氣。",c:"動物",d:1},
+{q:"隔夜油炸鬼",a:"冇晒火氣",m:"油炸鬼隔咗夜就淋晒、冇咗脆卜卜嘅火氣。形容人冇晒脾氣、冇晒鬥志。",c:"日常",d:1},
+{q:"盲頭烏蠅",a:"亂咁撞",m:"烏蠅無頭咁亂飛亂撞。形容人做事無方向、亂衝亂撞。",c:"動物",d:1},
+{q:"倒瀉籮蟹",a:"搞到七國咁亂",m:"成籮蟹倒瀉落地，周圍爬到亂晒。形容場面非常混亂，收拾唔嚟。",c:"動物",d:1},
+{q:"床下底劈柴",a:"撞板",m:"喺床下底劈柴，舉手就撞到床板。比喻做事處處碰壁、唔順利。",c:"日常",d:2},
+{q:"飛機打交",a:"高鬥",m:"喺飛機上面打交，即係「高」空「鬥」毆，諧音高竇。形容要求高、品味高、難服侍。",c:"諧音",d:2},
+{q:"鹹魚白菜",a:"各有所好",m:"有人鍾意鹹魚，有人鍾意白菜。完整講法係「鹹魚白菜也好好味」，比喻各人喜好唔同，平凡嘢都可以好滿足。",c:"日常",d:1},
+{q:"陳年中草藥",a:"發爛渣",m:"中藥放得耐會發霉爛渣，諧音「發爛渣」即耍無賴。形容人耍賴、唔講道理。",c:"諧音",d:2},
+{q:"賣魚佬洗身",a:"冇晒腥氣",m:"賣魚佬洗乾淨身就冇咗魚腥味，諧音「冇晒聲氣」。形容無晒消息、音訊全無。",c:"諧音",d:2},
+{q:"單眼仔睇老婆",a:"一眼睇晒",m:"得一隻眼，一眼就睇晒全部。形容事情一目了然，無嘢好隱瞞。",c:"人物",d:1},
+{q:"啞仔食黃蓮",a:"有苦自己知",m:"啞仔食咗苦黃蓮，有苦都講唔出。比喻有苦衷只能自己承受，講唔出口。",c:"人物",d:1},
+{q:"泥菩薩過江",a:"自身難保",m:"泥做嘅菩薩過江，自己都會溶，點保到人？比喻自己都顧唔掂，無能力幫人。",c:"人物",d:1},
+{q:"狗咬呂洞賓",a:"不識好人心",m:"呂洞賓好心幫狗，反被狗咬。比喻唔識分辨好意，將好心當惡意。",c:"人物",d:1},
+{q:"豬八戒照鏡",a:"兩頭唔係人",m:"豬八戒照鏡，鏡入面鏡外面都唔係人樣。比喻兩邊都唔討好，點做都唔啱。",c:"人物",d:1},
+{q:"周瑜打黃蓋",a:"一個願打，一個願捱",m:"三國苦肉計，一個肯打一個肯受。比喻兩廂情願，外人無謂多事。",c:"人物",d:1},
+{q:"姜太公釣魚",a:"願者上釣",m:"姜太公用直鈎釣魚，等願意嘅魚自己上釣。比喻自願上當、心甘情願。",c:"人物",d:1},
+{q:"和尚打傘",a:"無法無天",m:"和尚無頭髮，打傘遮住天，「無髮」諧音「無法」。形容膽大妄為，唔守規矩。",c:"諧音",d:1},
+{q:"外甥打燈籠",a:"照舊",m:"外甥打燈籠照住舅父，「照舅」諧音「照舊」。即係一切如常、無改變。",c:"諧音",d:1},
+{q:"孔夫子搬屋",a:"淨係輸",m:"孔夫子屋企最多書，搬屋搬嘅全部係書，「書」諧音「輸」。形容輸到貼地。",c:"諧音",d:1},
+{q:"秀才遇到兵",a:"有理說不清",m:"秀才同大兵講道理，點講都講唔通。比喻對住唔講理嘅人，有道理都無用。",c:"人物",d:1},
+{q:"竹籃打水",a:"一場空",m:"用竹籃去打水，水全部漏走。比喻白費心機，到頭來一無所有。",c:"日常",d:1},
+{q:"鐵公雞",a:"一毛不拔",m:"鐵做嘅公雞，一條毛都拔唔出。形容人非常孤寒，一蚊都唔肯出。",c:"動物",d:1},
+{q:"貓哭老鼠",a:"假慈悲",m:"貓捉老鼠食，仲要對住老鼠喊，梗係假。比喻假惺惺、假裝同情。",c:"動物",d:1},
+{q:"黃鼠狼畀雞拜年",a:"不安好心",m:"黃鼠狼最鍾意食雞，去拜年實冇好意。比喻表面客氣，實際心懷不軌。",c:"動物",d:1},
+{q:"熱鑊上嘅螞蟻",a:"急到團團轉",m:"螞蟻喺熱鑊上面，熱到周圍走。形容人非常焦急，唔知點算好。",c:"動物",d:1},
+{q:"對牛彈琴",a:"白費心機",m:"對住隻牛彈琴，佢點會明？比喻對唔明事理嘅人講道理，嘥氣。",c:"動物",d:1},
+{q:"畫蛇添足",a:"多此一舉",m:"畫好條蛇仲要加多幾隻腳，反而畫衰咗。比喻做多餘嘅事，反而壞事。",c:"日常",d:1},
+{q:"守株待兔",a:"等運到",m:"守住棵樹等兔仔自己撞嚟。比喻唔努力，只係被動等機會、靠運氣。",c:"動物",d:2},
+{q:"狐假虎威",a:"借勢蝦人",m:"狐狸借老虎嘅威風嚇其他動物。比喻靠別人嘅勢力去欺負人。",c:"動物",d:1},
+{q:"神台貓屎",a:"神憎鬼厭",m:"貓屎拉喺神台上面，神同鬼都憎。形容人非常討厭，人見人憎。",c:"日常",d:2},
+{q:"皇帝女",a:"唔憂嫁",m:"皇帝個女點會嫁唔出？比喻條件好，唔使擔心出路同將來。",c:"人物",d:1},
+{q:"壽星公吊頸",a:"嫌命長",m:"壽星公已經最長命，仲要吊頸。比喻自尋死路、自討苦吃。",c:"人物",d:2},
+{q:"問和尚借梳",a:"多此一舉",m:"和尚無頭髮，點會有梳借俾你？比喻做無謂嘅事、搵錯對象。",c:"人物",d:2},
+{q:"風吹雞蛋殼",a:"財散人安樂",m:"雞蛋食完，殼畀風吹走，錢散咗人反而安樂。係破財之後安慰自己嘅講法。",c:"日常",d:2},
+{q:"十二月芥菜",a:"有心",m:"芥菜到十二月就起「心」（菜心）。比喻人有心意、有誠意。",c:"日常",d:3},
+{q:"雞食放光蟲",a:"心知肚明",m:"雞食咗螢火蟲，肚入面光晒（放光蟲即螢火蟲）。比喻心入面好清楚，唔使講出口。",c:"動物",d:3},
+{q:"甩繩馬騮",a:"冇王管",m:"馬騮甩咗繩就周圍走，無人管得住。形容人唔受管束、自由自在到失控。",c:"動物",d:2},
+{q:"冇耳藤喼",a:"靠托",m:"藤喼冇耳（冇手抽），要靠人托住。比喻自己無本事，要靠別人幫忙扶持。",c:"日常",d:3},
+{q:"盲佬開燈",a:"白費心機",m:"盲佬開燈都睇唔到，開嚟嘥電。比喻做無用嘅事，浪費心機。",c:"人物",d:2},
+{q:"棺材舖拜神",a:"想人死",m:"棺材舖靠死人生意，拜神都係想多啲生意。比喻心腸唔好，咒人唔好。",c:"日常",d:3},
+{q:"貼錢買難受",a:"自討苦吃",m:"畀錢買難受，唔係自討苦吃係咩？比喻自己搵苦嚟辛苦。",c:"日常",d:1},
+{q:"無牙老虎",a:"得個樣",m:"老虎冇咗牙，得返個兇樣，咬唔到人。比喻虛有其表，無實際威脅。",c:"動物",d:2},
+{q:"田雞過河",a:"各顧各",m:"田雞（青蛙）過河，各自游各自。比喻各人顧自己，唔理其他人。",c:"動物",d:3},
+{q:"亞婆走得快",a:"一定有古怪",m:"亞婆年紀大，行路一向慢吞吞，如果突然走得快，實有啲唔尋常。形容件事反常，必有內情。",c:"人物",d:1},
+{q:"竹織鴨",a:"無心肝",m:"竹織嘅鴨係空心嘅，入面無心無肝。引申為人無心肝、無良心、唔念舊情。",c:"諧音",d:2},
+{q:"番薯跌落灶",a:"該煨",m:"番薯跌咗入灶頭火爐，梗係畀火煨熟。廣東話「煨」又解作衰、抵死，引申為活該、自作自受。",c:"諧音",d:3},
+{q:"菠蘿雞",a:"靠黐",m:"菠蘿雞呢味餸，啲汁要黐住啲雞先入味。引申為靠黐飲黐食、靠住別人著數，自己唔使出力。",c:"日常",d:3},
+{q:"屎坑石頭",a:"又臭又硬",m:"屎坑入面嚿石頭，又臭又硬，點都唔郁。形容人脾氣又臭又硬，固執到極，點講都唔聽。",c:"日常",d:1},
+{q:"賣布唔帶尺",a:"存心不良",m:"賣布唔帶尺，即係存心唔「量」布，「量」諧音「良」。形容人存心唔好，刻意呃人。",c:"諧音",d:2},
+{q:"冇掩雞籠",a:"自出自入",m:"雞籠無掩，啲雞鍾意出就出、入就入。形容人出入自由，無人管束。",c:"日常",d:2},
+{q:"跪地餵豬乸",a:"睇錢份上",m:"餵豬乸要跪低身段，幾咁屈就都肯做，全因為錢。形容為咗錢，幾委屈都忍得。",c:"日常",d:2},
+{q:"濕水棉花",a:"冇得彈",m:"棉花濕咗水就彈唔起、軟癩癩。「彈」又解挑剔，冇得彈即係無可挑剔，好到無得嫌。",c:"諧音",d:2},
+{q:"濕水炮仗",a:"點都唔響",m:"炮仗濕咗水，點極都唔著、唔響。比喻點講都無反應，或者問極都唔肯出聲。",c:"日常",d:3},
+{q:"冷巷擔竹竿",a:"直出直入",m:"冷巷又窄又直，擔住長竹竿只能直入直出，轉唔到彎。比喻人性格直率，有話直說，唔轉彎抹角。",c:"日常",d:3},
+{q:"鐵木真打仔",a:"大汗打細汗",m:"鐵木真即成吉思汗，係一代「大汗」（君主）；打仔流嘅係另一種「汗」。純粹玩「汗」字雙關嘅趣怪句。",c:"諧音",d:3},
+{q:"老和尚唸經",a:"有口無心",m:"老和尚唸經唸到熟晒，口就唸，心未必喺度。比喻講嘢得把口，無誠意、無真心。",c:"人物",d:1},
+{q:"太公分豬肉",a:"人人有份",m:"姜太公分豬肉嗰陣，人人都分到一份，無人落空。形容分配公平，個個都有份。",c:"人物",d:1},
+{q:"劉備借荊州",a:"有借無還",m:"劉備向孫權借荊州，借咗就一直唔還。比喻借嘢唔還，借完當自己嘅。",c:"人物",d:1},
+{q:"關公面前耍大刀",a:"不自量力",m:"關公係使大刀嘅高手，喺佢面前耍大刀即係班門弄斧。比喻唔衡量自己實力，喺高手面前獻醜。",c:"人物",d:2},
+{q:"張飛食豆芽",a:"小菜一碟",m:"張飛咁大食，食豆芽呢啲小菜，一碟仔就搞掂。比喻小事一樁，輕而易舉。",c:"人物",d:1},
+{q:"包公審案",a:"鐵面無私",m:"包公審案出名公正，邊個嚟都一視同仁。形容人辦事公正嚴明，唔徇私情。",c:"人物",d:1},
+{q:"林沖上梁山",a:"官逼民反",m:"林沖本來係禁軍教頭，畀高俅迫害到走投無路，先上梁山。比喻官府壓迫太甚，逼到百姓造反。",c:"人物",d:2},
+{q:"孫悟空翻筋斗",a:"十萬八千里",m:"孫悟空一個筋斗雲就飛十萬八千里。形容距離極遠，或者去到好遠嘅地方。",c:"人物",d:2},
+{q:"豬八戒背媳婦",a:"吃力不討好",m:"豬八戒背住媳婦行到身水身汗，仲要畀人嫌。比喻出咗力又辛苦，又得唔到人欣賞。",c:"人物",d:2},
+{q:"白骨精畀唐僧送飯",a:"假心假意",m:"白骨精送飯俾唐僧，表面好心，其實想食唐僧肉。比喻表面殷勤，實際心懷不軌。",c:"人物",d:2},
+{q:"王婆賣瓜",a:"自賣自誇",m:"王婆賣瓜，梗係讚自己啲瓜最甜。比喻自己讚自己啲嘢好，有自吹自擂之意。",c:"人物",d:1},
+{q:"八仙過海",a:"各顯神通",m:"八仙過海嗰陣，個個出自己嘅法寶同本事。比喻各人用自己嘅方法同才能做事。",c:"人物",d:1},
+{q:"韓信點兵",a:"多多益善",m:"韓信帶兵打仗，兵愈多愈好，幾多都唔嫌多。形容越多越好，唔怕多。",c:"人物",d:1},
+{q:"曹操殺華佗",a:"諱疾忌醫",m:"曹操唔信華佗嘅醫術，仲將佢殺咗，結果自己病死。比喻掩飾自己嘅問題，唔肯接受意見同治療。",c:"人物",d:3},
+{q:"老鼠過街",a:"人人喊打",m:"老鼠過街，人人見到都喊打。比喻壞人壞事，人人憎恨、共同聲討。",c:"動物",d:1},
+{q:"螃蟹過街",a:"橫行霸道",m:"螃蟹天生打橫行，過街都係橫衝直撞。比喻人橫蠻霸道，唔講道理。",c:"動物",d:1},
+{q:"狗捉老鼠",a:"多管閒事",m:"捉老鼠本來係貓嘅工作，狗去捉即係越界。比喻管唔關自己事嘅閒事。",c:"動物",d:1},
+{q:"猴子撈月",a:"空忙一場",m:"猴子想撈水入面個月亮，撈極都撈唔到。比喻白忙一場，到頭來一無所獲。",c:"動物",d:2},
+{q:"雞同鴨講",a:"眼碌碌",m:"雞同鴨講嘢，語言唔通，唯有你眼望我眼、眼碌碌。比喻雙方溝通唔到，講極都唔明。",c:"動物",d:1},
+{q:"羊入虎口",a:"有去無回",m:"羊入咗老虎口，實畀食咗，返唔到出嚟。比喻去咗危險地方，回唔到頭。",c:"動物",d:2},
+{q:"雞飛蛋打",a:"兩頭空",m:"雞又飛走，蛋又打爛，兩邊都無晒。比喻兩頭落空，咩都得唔到。",c:"動物",d:2},
+{q:"蜻蜓點水",a:"表面功夫",m:"蜻蜓喺水面輕輕一點就飛走，唔會深入。比喻做事只做表面，唔認真、唔深入。",c:"動物",d:1},
+{q:"鷸蚌相爭",a:"漁翁得利",m:"鷸鳥同蚌鬥到兩敗俱傷，漁翁唔使出力就捉晒兩個。比喻兩方相爭，第三者得益。",c:"動物",d:2},
+{q:"牆頭草",a:"隨風倒",m:"牆頭嘅草，風吹向邊就倒向邊。比喻人無主見，邊邊勢力大就跟邊邊。",c:"日常",d:1},
+{q:"斷線風箏",a:"無影無蹤",m:"風箏斷咗線，飛到唔知去邊，搵都搵唔返。比喻人或消息消失晒，無晒蹤影。",c:"日常",d:1},
+{q:"門罅睇人",a:"睇扁人",m:"喺門罅（門縫）度睇人，睇到嘅人都係扁嘅。比喻用偏見睇低人，睇唔起人。",c:"日常",d:2},
+{q:"茶壺煮餃子",a:"有貨倒唔出",m:"茶壺個嘴太細，入面啲餃子點都倒唔出。比喻心入面有學識、有諗法，但講唔出口。",c:"日常",d:2},
+{q:"大炮打蚊",a:"大材小用",m:"用大炮去打隻蚊，威力大到離譜，完全浪費。比喻用大才幹做小事，或者殺雞用牛刀。",c:"日常",d:2},
+{q:"木匠戴枷",a:"自作自受",m:"枷係木匠自己造嘅刑具，結果戴返喺自己身上。比喻自己做嘅壞事，自己承受後果。",c:"人物",d:2},
+{q:"大肚婆過獨木橋",a:"挺而走險",m:"大肚婆「挺」住個大肚過獨木橋，險象環生。比喻被迫冒險行事，明知危險都要行。",c:"人物",d:2},
+{q:"黃連樹下彈琴",a:"苦中作樂",m:"黃連本身苦到極，喺樹下彈琴即係苦入面搵樂趣。比喻喺困苦環境入面，仍然樂觀自娛。",c:"日常",d:2},
+{q:"床下底吹喇叭",a:"低聲下氣",m:"床下底又矮又焗，要屈低身吹喇叭，聲都低埋。比喻人態度卑微，講嘢細聲細氣，唔敢大聲。",c:"日常",d:3},
+{q:"門罅吹喇叭",a:"名聲在外",m:"喺門罅吹喇叭，聲傳到出面，「鳴」諧音「名」。比喻名氣大到傳到外面，人人都識。",c:"諧音",d:3},
+{q:"坐飛機吹喇叭",a:"高調",m:"喺飛機上面吹喇叭，音調又高、位置又高。比喻做事張揚、高調，唔怕人知。",c:"諧音",d:3},
+{q:"山草藥",a:"噏得就噏",m:"山草藥隨手摘嚟就用，無考究。引申為講嘢隨口噏，唔經大腦、唔負責任。",c:"日常",d:3},
+{q:"水鬼升城隍",a:"升呢",m:"水鬼係低級鬼，升做城隍即係連升幾級。「呢」取自英文 level。形容人升職升級，地位大大提高。",c:"日常",d:3},
+{q:"泥水佬開門口",a:"過得自己過得人",m:"泥水佬起門口，會開到自己出入到、人哋都出入到。比喻做事留有餘地，方便自己又方便人。",c:"日常",d:3},
+{q:"飛蛾撲火",a:"自取滅亡",m:"飛蛾見到火光就撲埋去，結果燒死自己。比喻人自投羅網、自尋死路，招致毀滅。",c:"動物",d:2},
+{q:"扁擔吹火",a:"一竅不通",m:"扁擔係實心嘅，拎嚟吹火，一個窿都無，點吹都唔通。比喻人咩都唔識、一竅不通。",c:"日常",d:2},
+{q:"癩蛤蟆想食天鵝肉",a:"痴心妄想",m:"癩蛤蟆（蟾蜍）想食天鵝肉，根本無可能。比喻人妄想得到唔屬於自己、無可能得到嘅嘢。",c:"動物",d:2},
+{q:"阿茂整餅",a:"冇嗰樣整嗰樣",m:"阿茂整餅，冇嗰樣材料就整嗰樣，整嚟整去都唔成樣。比喻多此一舉，做無謂嘅事。",c:"人物",d:2},
+{q:"黃大仙",a:"有求必應",m:"黃大仙祠出名靈驗，善信求咩都應。形容人有求必應，幫得就幫。",c:"人物",d:1},
+{q:"關公失荊州",a:"太大意",m:"關公守荊州，因為一時大意輕敵，畀呂蒙偷襲攞返荊州。比喻因為疏忽大意而闖禍失事。",c:"人物",d:2},
+{q:"徐庶入曹營",a:"一言不發",m:"徐庶畀曹操用計迫佢入曹營，佢發誓終身唔為曹操獻一計。比喻身在其位，但一句計都唔出。",c:"人物",d:2},
+{q:"諸葛亮草船借箭",a:"滿載而歸",m:"諸葛亮用草船趁大霧向曹軍「借」箭，借到十萬支箭滿載返嚟。比喻用妙計達成目的，收穫豐富。",c:"人物",d:2},
+{q:"張飛穿針",a:"大眼瞪小眼",m:"張飛粗人一個，要佢穿針，眼大針孔細，唯有大眼瞪小眼。形容兩個人面面相覷，唔知點算。",c:"人物",d:2},
+{q:"武松打虎",a:"藝高人膽大",m:"武松喺景陽岡赤手空拳打死老虎，全靠一身好武藝同膽量。形容本事高嘅人膽量自然大。",c:"人物",d:2},
+{q:"孫悟空大鬧天宮",a:"翻天覆地",m:"孫悟空大鬧天宮，搞到天庭天翻地覆。形容搞出好大動靜，場面大亂。",c:"人物",d:2},
+{q:"阿斗太子",a:"扶唔起",m:"劉禪（阿斗）係劉備個仔，幾有能臣扶助都做唔成大事。比喻人冇出息，點扶都扶唔起。",c:"人物",d:1},
+{q:"劉禪",a:"樂不思蜀",m:"劉禪亡國之後去咗魏國，話自己樂而忘返，唔掛住蜀國。比喻人安於現狀，唔思故土、唔求進取。",c:"人物",d:2},
+{q:"項羽自刎烏江",a:"無顏見江東父老",m:"項羽兵敗垓下，退到烏江邊，覺得無面目返江東見父老，自刎而死。比喻失敗到無地自容。",c:"人物",d:3},
+{q:"岳飛背脊刺字",a:"精忠報國",m:"傳說岳飛母親喺佢背脊刺上「精忠報國」四字，勉勵佢忠心報國。形容人忠心為國。",c:"人物",d:2},
+{q:"司馬光砸缸",a:"急中生智",m:"司馬光細個嗰陣，有細路跌落大水缸，佢即刻拎石頭砸爛個缸救人。比喻危急關頭諗到好辦法。",c:"人物",d:1},
+{q:"大禹治水",a:"三過家門而不入",m:"大禹治水十三年，三次經過自己屋企門口都唔入去，一心治水。形容人專心公事，唔顧私事。用書面語「而」字，係固定講法。",c:"人物",d:3},
+{q:"葉公好龍",a:"表裡不一",m:"葉公口口聲聲話鍾意龍，真龍嚟到就嚇到走。比喻表面話鍾意，實際並唔真心喜歡。",c:"人物",d:2},
+{q:"醉翁之意",a:"不在酒",m:"出自歐陽修《醉翁亭記》，醉翁嘅意思唔喺酒度，喺山水之間。比喻另有目的，唔在表面嗰件事。用文言「不」字，係固定講法。",c:"人物",d:2},
+{q:"一人得道",a:"雞犬升天",m:"傳說漢朝淮南王劉安煉丹成仙，連屋企啲雞狗食咗丹藥都跟住升天。比喻一個人得勢，身邊嘅人都跟住得益。",c:"人物",d:2},
+{q:"鄭人買履",a:"死守規矩",m:"鄭國人買鞋，只信自己量落嘅尺碼，唔肯用自己隻腳試，結果買唔到鞋。比喻人墨守成規，唔識變通。",c:"人物",d:3},
+{q:"新官上任",a:"三把火",m:"新官上任頭嗰陣，總會做幾件大事嚟立威，好似燒起三把火。比喻新上任嘅人起初聲勢好勁。",c:"人物",d:1},
+{q:"關公走麥城",a:"大難臨頭",m:"關公敗走麥城，最後畀孫權擒殺，係佢一生最大嘅劫難。比喻大禍臨頭，走投無路。",c:"人物",d:2},
+{q:"勾踐嘗膽",a:"忍辱負重",m:"越王勾踐戰敗後臥薪嘗膽，日日提醒自己唔好忘記亡國之恥，最後復國成功。比喻人忍受屈辱，努力圖強。",c:"人物",d:3},
+{q:"田忌賽馬",a:"出奇制勝",m:"田忌聽孫臏嘅計，用下等馬對上等馬，再用上、中等馬贏返其餘兩場。比喻用巧妙策略反敗為勝。",c:"人物",d:2},
+{q:"趙高指鹿為馬",a:"顛倒黑白",m:"秦朝趙高牽隻鹿上殿，硬話係馬，睇下邊個大臣敢出聲。比喻人故意混淆是非，顛倒黑白。",c:"人物",d:2},
+{q:"死雞撐飯蓋",a:"死撐",m:"死咗嘅雞，啲爪仲撐住個飯蓋唔肯放。形容人明知唔得都死頂硬撐，唔肯認輸。",c:"動物",d:1},
+{q:"山中無老虎",a:"馬騮稱大王",m:"山入面冇咗老虎，馬騮就自封大王。比喻冇咗真正有本事嘅人，平庸嘅人就出嚟充老大。",c:"動物",d:1},
+{q:"蛇吞象",a:"人心不足",m:"蛇想吞落成隻大象，貪心到離譜。完整講法係「人心不足蛇吞象」，比喻人貪得無厭。",c:"動物",d:2},
+{q:"螳螂捕蟬",a:"黃雀在後",m:"螳螂一心捕蟬，唔知黃雀喺後面等住食佢。比喻人只顧眼前利益，唔知禍患喺後頭。",c:"動物",d:2},
+{q:"狐狸尾巴",a:"藏唔住",m:"狐狸扮人扮得幾似，條尾巴總會露出嚟。比喻人嘅真面目同破綻點遮都遮唔住。",c:"動物",d:1},
+{q:"虎頭蛇尾",a:"有頭冇尾",m:"開頭係老虎頭咁威猛，結尾變蛇尾咁潺。比喻做事起頭聲勢大，但有頭無尾、草草收場。",c:"動物",d:1},
+{q:"牛頭",a:"唔搭馬嘴",m:"牛頭點會搭得上馬嘴？比喻講嘢答非所問，或者兩樣嘢完全唔相干、夾唔嚟。",c:"動物",d:2},
+{q:"蛇鼠一窩",a:"冇個好人",m:"蛇同老鼠匿埋同一竇，全部都係害人嘅嘢。比喻一班壞人聚埋一齊，冇個係好人。",c:"動物",d:2},
+{q:"龍游淺水",a:"遭蝦戲",m:"龍去到淺水度，連蝦仔都敢蝦佢。完整講法「龍游淺水遭蝦戲」，比喻人失勢落難，連小人物都敢欺負。",c:"動物",d:3},
+{q:"麻雀雖小",a:"五臟俱全",m:"麻雀仔身軀細細，但心肝脾肺腎樣樣齊全。比喻事物規模雖小，但內容齊備、應有盡有。",c:"動物",d:1},
+{q:"兔仔尾",a:"長唔到",m:"兔仔條尾巴天生短短哋，點都長唔大。比喻事情維持唔到幾耐，好快就完。",c:"動物",d:1},
+{q:"肉包打狗",a:"有去無回",m:"用肉包掟狗，梗係畀狗食埋，點會返嚟？比喻嘢畀咗出去就收唔返，人去咗就唔會再返。",c:"動物",d:1},
+{q:"井底之蛙",a:"不知天高地厚",m:"青蛙住喺井底，見到嘅天得井口咁大。比喻人見識淺窄，唔知外面世界有幾大。用文言「不」字，係固定講法。",c:"動物",d:2},
+{q:"死牛",a:"一邊頸",m:"牛死咗，條頸都係硬梆梆歪埋一邊。形容人性格硬頸固執，死都唔肯轉彎、唔肯認錯。",c:"動物",d:2},
+{q:"牛耕田，馬食穀",a:"老豆賺錢仔享福",m:"牛辛辛苦苦耕田，食穀嘅反而係馬。引申為老豆辛苦賺錢，仔女坐享其成，形容付出同收穫唔對等。",c:"動物",d:3},
+{q:"虎落平陽",a:"畀狗蝦",m:"老虎離開山頭落到平地，連狗都敢蝦佢。完整講法「虎落平陽被犬欺」，比喻人失勢之後受人欺負。",c:"動物",d:3},
+{q:"鯉魚跳龍門",a:"身價百倍",m:"傳說鯉魚跳得過龍門就會化成龍。比喻人一旦成功出頭，地位同身價即刻大大提升。",c:"動物",d:2},
+{q:"鸚鵡學舌",a:"人云亦云",m:"鸚鵡學人講嘢，人講咩佢講咩，自己唔明意思。比喻人冇主見，人哋講咩就跟住講咩。",c:"動物",d:2},
+{q:"狗急",a:"跳牆",m:"狗畀人逼到埋牆角，急起嚟連牆都跳得過。比喻人畀人逼到絕境，會不顧一切做出平時唔敢做嘅事。",c:"動物",d:1},
+{q:"虎毒",a:"不食子",m:"老虎幾咁兇猛，都唔會食自己啲仔女。比喻再狠心嘅人，都唔會害自己骨肉。用文言「不」字，係固定講法。",c:"動物",d:2},
+{q:"雞鳴狗盜",a:"旁門左道",m:"戰國時孟嘗君靠學雞鳴同扮狗偷嘢嘅門客先逃出生天。比喻唔正當嘅小技倆、旁門左道嘅手段。",c:"動物",d:3},
+{q:"打爛沙盆",a:"問到篤",m:"沙盆打爛，裂紋「璺」到篤（底），「璺」諧音「問」。形容人追問到底，唔問清楚唔收手。",c:"日常",d:2},
+{q:"畫公仔",a:"畫出腸",m:"畫公仔畫到連腸都畫埋出嚟，清楚到冇得再清楚。形容講嘢太過直白露骨，唔使講得咁明。",c:"日常",d:2},
+{q:"雞蛋碰石頭",a:"自不量力",m:"雞蛋去撞石頭，一撞就爛，點會撞得贏？比喻唔衡量自己力量，去挑戰強大得多嘅對手。用文言「不」字，係固定講法。",c:"日常",d:1},
+{q:"牛皮燈籠",a:"點極都唔明",m:"牛皮做嘅燈籠又厚又實，點極入面都唔光。比喻點樣開導都唔明，或者件事點都搞唔清楚。",c:"日常",d:2},
+{q:"十五隻吊桶打水",a:"七上八下",m:"十五隻吊桶喺井度打水，七隻上、八隻落，亂成一團。形容人心入面忐忑不安、唔知點算好。",c:"日常",d:1},
+{q:"鐵樹開花",a:"難得一見",m:"鐵樹要好多年先開一次花，甚至唔開花。比喻極之罕有、難得一遇嘅事。",c:"日常",d:2},
+{q:"紙老虎",a:"外強中乾",m:"紙紮嘅老虎，望落好兇猛，其實一篤就穿。比喻外表強大，實際虛弱冇料到。",c:"日常",d:1},
+{q:"掩耳盜鈴",a:"自欺欺人",m:"偷鈴鐺嘅人掩住自己對耳，以為人哋都聽唔到。比喻自己呃自己，明知唔啱都當冇件事。",c:"日常",d:1},
+{q:"刻舟求劍",a:"唔識變通",m:"喺船邊刻個記號嚟搵跌落水嘅劍，船行咗都唔知。比喻人死守舊方法，唔識因時制宜。",c:"日常",d:2},
+{q:"拔苗助長",a:"欲速不達",m:"農夫嫌禾苗生得慢，逐棵拔高啲，結果禾苗全部枯死。比喻急於求成，反而壞事。",c:"日常",d:2},
+{q:"買櫝還珠",a:"唔識貨",m:"買咗個靚盒（櫝）裝住嘅珍珠，最後退返珍珠、留返個盒。比喻人唔識分辨主次，攞錯真正值錢嘅嘢。",c:"日常",d:3},
+{q:"爛泥",a:"扶唔上壁",m:"爛泥太軟，點扶都扶唔上牆壁。比喻人冇出息、唔爭氣，點幫都冇用。",c:"日常",d:2},
+{q:"一粒老鼠屎",a:"搞壞一煲粥",m:"成煲粥只要跌一粒老鼠屎落去，成煲都唔食得。比喻一個壞人或者一件小錯事，累死成個團隊。",c:"日常",d:1},
+{q:"十隻手指",a:"有長有短",m:"十隻手指伸出嚟，隻隻長短都唔同。比喻同一班人或者同一類事，質素總有高低參差。",c:"日常",d:1},
+{q:"半斤",a:"八兩",m:"舊制一斤有十六兩，半斤即係八兩，兩者一樣咁重。比喻兩個人或兩件事差唔多、不相上下，多數指一樣咁差。",c:"日常",d:1},
+{q:"一個巴掌",a:"拍唔響",m:"得一隻手掌，點拍都拍唔響。比喻件事唔係單方面造成，兩邊都有責任，或者一個人成唔到事。",c:"日常",d:1},
+{q:"鹹魚",a:"翻生",m:"鹹魚本來死咗醃咗，居然翻生返。比喻絕望嘅局面出現轉機，或者冇可能嘅事變成有可能。",c:"日常",d:1},
+{q:"破鏡",a:"難重圓",m:"鏡打爛咗，好難再拼返完整。比喻破裂咗嘅關係，好難回復到以前咁好。",c:"日常",d:2},
+{q:"過橋",a:"抽板",m:"人哋過完橋就即刻抽走塊板，唔理後面嘅人。比喻利用完人就翻臉唔認人，過河拆橋。",c:"日常",d:2},
+{q:"水過鴨背",a:"唔留痕",m:"水喺鴨背流過，一啲痕跡都唔留。比喻說話聽完就算，冇留喺心，或者件事過咗就冇晒影響。",c:"日常",d:2},
+{q:"照妖鏡",a:"原形畢露",m:"照妖鏡一照，妖怪即刻現返原形。比喻喺真相面前，偽裝嘅人同事物都會露出真面目。",c:"日常",d:2},
+{q:"六月飛霜",a:"有冤情",m:"出自竇娥冤：大熱天六月落霜，係天大嘅冤屈先會咁。比喻有極大嘅冤情，天都睇唔過眼。",c:"日常",d:3},
+{q:"半夜食黃瓜",a:"唔知頭尾",m:"半夜摸黑食黃瓜，咬落去都唔知邊頭打邊頭。比喻對件事一無所知，唔知頭緒。",c:"日常",d:2},
+{q:"太歲頭上動土",a:"唔知死活",m:"太歲係凶神，喺佢頭上動土即係自尋死路。比喻人膽大包天，去招惹唔惹得嘅人。",c:"日常",d:3},
+{q:"井水",a:"唔犯河水",m:"井水同河水各有源頭，互不相干。比喻大家各做各事，互不干涉、互不侵犯。",c:"日常",d:2},
+{q:"大海撈針",a:"難上加難",m:"喺大海入面撈返一支針，機會微乎其微。比喻要搵嘅嘢極難搵到，近乎冇可能。",c:"日常",d:2},
+{q:"雪上加霜",a:"禍不單行",m:"落雪之後再加霜，凍上加凍。比喻禍事一件接一件，處境越嚟越差。用文言「不」字，係固定講法。",c:"日常",d:2},
+{q:"落井",a:"下石",m:"人哋跌咗落井，唔救佢之餘仲要掟石落去。比喻趁人有難嗰陣落井下石，加多一腳陷害。",c:"日常",d:2},
+{q:"火上",a:"加油",m:"火燒緊仲要淋油落去，火只會越燒越大。比喻件事已經好激，再去刺激佢，令情況更加惡化。",c:"日常",d:1},
+{q:"雪中",a:"送炭",m:"落雪咁凍嘅時候送炭俾人取暖，係最及時嘅幫助。比喻喺人最困難嗰陣伸出援手。",c:"日常",d:1},
+{q:"心口掛鎖匙",a:"開心",m:"鎖匙用嚟開鎖，心口掛住鎖匙，即係隨時「開心」。純粹玩「開心」雙關嘅諧音句。",c:"諧音",d:3},
+{q:"屎坑放炸彈",a:"激起公憤",m:"喺屎坑放炸彈，屎糞四濺，「公糞」諧音「公憤」。比喻做咗啲人神共憤嘅事，激起公眾憤怒。",c:"諧音",d:3},
+{q:"破釜沉舟",a:"背水一戰",m:"項羽渡江之後鑿沉船隻、打爛飯煲，表明唔打贏就唔返嚟。比喻下定決心，唔留退路咁去拼。",c:"人物",d:3},
+{q:"背水一戰",a:"冇退路",m:"韓信背住河水列陣，士兵冇路可退，唯有死戰，結果大勝。比喻處於絕境，唯有拼死一搏。",c:"人物",d:3},
+{q:"四面楚歌",a:"孤立無援",m:"項羽被圍垓下，四面都傳嚟楚軍嘅歌聲，以為楚地盡失，軍心盡散。比喻人陷入孤立無援嘅絕境。",c:"人物",d:3},
+{q:"霸王別姬",a:"生離死別",m:"項羽兵敗，同愛妾虞姬訣別，虞姬自刎殉情。形容情侶被迫分離、永別嘅悲痛場面。",c:"人物",d:3},
+{q:"草木皆兵",a:"疑神疑鬼",m:"苻堅兵敗淝水，望到山上草木都以為係敵兵。比喻人受驚過度，疑心重重，風聲鶴唳。",c:"人物",d:3},
+{q:"紙上談兵",a:"有講冇做",m:"趙括熟讀兵書講到頭頭是道，真打仗就全軍覆沒。比喻人淨係識講理論，冇實際本事。",c:"人物",d:2},
+{q:"完璧歸趙",a:"物歸原主",m:"藺相如出使秦國，用智謀保住和氏璧，完整無缺咁帶返趙國。比喻將借嚟或攞咗嘅嘢完好咁交返畀物主。",c:"人物",d:2},
+{q:"負荊請罪",a:"知錯能改",m:"廉頗知道自己錯怪藺相如，孭住荊條上門認錯。比喻人誠心認錯、請求原諒。",c:"人物",d:2},
+{q:"毛遂自薦",a:"自告奮勇",m:"毛遂自己推薦自己，跟平原君出使楚國，成功說服楚王出兵。比喻人主動推薦自己去做一件事。",c:"人物",d:2},
+{q:"退避三舍",a:"講得出做得到",m:"晉文公重耳流亡嗰陣受楚王禮待，承諾他日兩軍相遇會退兵九十里（三舍），後來果然兌現。比喻人守承諾，或者主動退讓避衝突。",c:"人物",d:3},
+{q:"唇亡齒寒",a:"唇齒相依",m:"嘴唇冇咗，牙齒就會凍親。比喻兩者關係密切，互相依存，一方有難另一方都唔好過。",c:"日常",d:2},
+{q:"兔死狗烹",a:"卸磨殺驢",m:"兔仔捉晒之後，獵狗就冇用，要畀人烹嚟食。比喻成功之後，將有功勞嘅人一腳踢開甚至除去。",c:"人物",d:3},
+{q:"狡兔三窟",a:"留有後路",m:"狡猾嘅兔仔會整三個竇嚟避開獵人。比喻人事先準備好幾條退路，唔會走投無路。",c:"動物",d:2},
+{q:"圍魏救趙",a:"聲東擊西",m:"孫臏唔直接救趙，反而攻打魏國都城，逼魏軍返嚟自救。比喻用間接方法解決問題，攻敵人必救嘅地方。",c:"人物",d:3},
+{q:"鴻門宴",a:"笑裡藏刀",m:"項羽喺鴻門設宴請劉邦，席間項莊舞劍，實則想刺殺劉邦。比喻表面熱情款待，暗地裡包藏殺機。",c:"人物",d:3},
+{q:"明修棧道",a:"暗渡陳倉",m:"劉邦表面派人修棧道，暗地裡派韓信偷襲陳倉。比喻表面做一樣，實際做另一樣，瞞天過海。",c:"人物",d:2},
+{q:"胯下之辱",a:"能屈能伸",m:"韓信後生嗰陣受屠夫之子威逼，甘願喺佢胯下爬過去，唔逞一時之氣。比喻人識得忍辱負重，能屈能伸。",c:"人物",d:2},
+{q:"成也蕭何",a:"敗也蕭何",m:"韓信靠蕭何推薦先得到重用，最後又因為蕭何獻計而被殺。比喻成敗都係出於同一個人。",c:"人物",d:3},
+{q:"桃園結義",a:"同生共死",m:"劉備、關羽、張飛喺桃園結拜為兄弟，誓言同生共死。形容兄弟朋友之間情義深重，有福同享、有難同當。",c:"人物",d:1},
+{q:"三顧茅廬",a:"誠意十足",m:"劉備三次親自去隆中請諸葛亮出山，誠意打動咗佢。比喻誠心誠意咁邀請或請求別人。",c:"人物",d:1},
+{q:"空城計",a:"虛張聲勢",m:"諸葛亮兵力空虛嗰陣，大開城門喺城樓彈琴，嚇到司馬懿以為有伏兵而退兵。比喻用假象嚇走對手。",c:"人物",d:2},
+{q:"連環計",a:"一環扣一環",m:"王允用貂蟬離間董卓同呂布，一個計接住一個計。比喻計謀環環相扣，一步接一步。",c:"人物",d:3},
+{q:"美人計",a:"英雄難過美人關",m:"用美色做餌，令對方沉迷而中計，自古唔少英雄都栽喺呢關。比喻人抵受唔住美色誘惑。",c:"人物",d:2},
+{q:"單刀赴會",a:"孤身犯險",m:"關羽只帶一把刀、幾個隨從，就去赴魯肅嘅鴻門宴，全身而退。比喻人單人匹馬去冒險犯難，膽色過人。",c:"人物",d:2},
+];
+
+let store={get(k,d){try{let v=localStorage.getItem('xhy_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('xhy_'+k,JSON.stringify(v))}catch(e){}}};
+let customQ=store.get('custom',[]);
+let favs=store.get('favs',[]);
+let wrongBook=store.get('wrong',[]);
+let progress=store.get('progress',{level:1,games:0,totalCorrect:0,bestStreak:0,bestTimed:0,dailyDone:{},finishedAll:false});
+let streakInfo=store.get('streak',{last:'',count:0});
+let badgesGot=store.get('badges',[]);
+function ALL(){return DATA.concat(customQ)}
+function itemId(x){return x.q+'|'+x.a}
+function escHtml(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function extraHtml(x){ if(!x||!x.o) return ''; return '<span class="extra-box"><span class="ex-k">📜 典故出處</span><br>'+escHtml(x.o)+'<br><span class="ex-k">💬 例句</span><br>'+escHtml(x.e)+'</span>'; }
+function saveAll(){store.set('custom',customQ);store.set('favs',favs);store.set('wrong',wrongBook);store.set('progress',progress);store.set('streak',streakInfo);store.set('badges',badgesGot)}
+const LEVELS=[
+ {n:5,pass:4,test:x=>x.d===1,name:'熱身灣',desc:'簡單題熱身，5 題答啱 4 題過關'},
+ {n:8,pass:6,test:x=>x.c==='動物',name:'動物園',desc:'全部動物題，8 題答啱 6 題過關'},
+ {n:8,pass:6,test:x=>x.c==='諧音',name:'諧音巷',desc:'玩諧音估下半句，8 題答啱 6 題過關'},
+ {n:10,pass:7,test:x=>x.d>=2&&x.c!=='人物',name:'市井街',desc:'日常進階題，10 題答啱 7 題過關'},
+ {n:10,pass:7,test:x=>x.c==='人物',name:'典故坊',desc:'人物典故題，10 題答啱 7 題過關'},
+ {n:10,pass:7,test:x=>x.d===3,name:'高手塔',desc:'最刁鑽冷門題，10 題答啱 7 題登頂'},
+];
+let lastResult=null;
+
+let state={mode:'practice',list:[],idx:0,score:0,correct:0,streak:0,bestStreak:0,answered:false,timer:null,timeLeft:60,p1:0,p2:0,turn:1,lastMode:'practice',best:0,cat:null,level:0,cur:null,hintStage:0,lastOpt:null,ansTotal:0,wrongIds:[]};
+let galCat='all';
+
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function todaySeed(){let d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+function dailyIndex(){return todaySeed()%ALL().length}
+let dailyRemoteIdx=-1;
+function dailyPick(){let pool=ALL();if(dailyRemoteIdx>=0&&dailyRemoteIdx<pool.length)return pool[dailyRemoteIdx];return pool[dailyIndex()]}
+document.getElementById('daily-date').textContent=new Date().toLocaleDateString('zh-HK',{month:'long',day:'numeric',weekday:'long'});
+document.getElementById('stat-total').textContent=ALL().length;
+document.getElementById('gal-count').textContent=ALL().length;
+
+function showView(v){
+  document.querySelectorAll('.view').forEach(e=>e.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('on'));
+  if(v==='home'){document.getElementById('nav-home').classList.add('on');renderHomeStats();if(window.renderMissions)renderMissions();if(window.updateWeeklyCard)updateWeeklyCard();}
+  if(v==='gallery'){document.getElementById('nav-gallery').classList.add('on');renderGallery()}
+  if(v==='levels'){document.getElementById('nav-levels').classList.add('on');renderLevels()}
+  if(v==='badges'){document.getElementById('nav-badges').classList.add('on');renderBadges()}
+  if(v==='cats')renderCats();
+  if(v==='wrong')renderWrong();
+  if(v==='favs')renderFavs();
+  if(v==='custom')renderCustom();
+  if(v==='tools'&&window.updateInstallUI)updateInstallUI();
+  if(v==='board'&&window.loadBoard)loadBoard();
+  if(v==='stats'&&window.loadStats)loadStats();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function startGame(mode,opt){
+  opt=opt||{};
+  state.mode=mode; state.lastMode=mode; state.lastOpt=opt; state.idx=0; state.score=0; state.correct=0; state.streak=0; state.bestStreak=0; state.p1=0; state.p2=0; state.turn=1; state.level=opt.level||0; state.cat=opt.cat||null; state.ansTotal=0; state.wrongIds=[];
+  clearInterval(state.timer);
+  let pool=ALL();
+  if(mode==='practice') state.list=shuffle(pool).slice(0,10);
+  else if(mode==='hard') state.list=shuffle(pool.filter(x=>x.d>=2)).slice(0,10);
+  else if(mode==='daily') state.list=[dailyPick()];
+  else if(mode==='weekly') state.list=weeklyList();
+  else if(mode==='timed') state.list=shuffle(pool);
+  else if(mode==='battle') state.list=shuffle(pool).slice(0,10);
+  else if(mode==='category') state.list=shuffle(pool.filter(x=>x.c===opt.cat)).slice(0,10);
+  else if(mode==='wrong') state.list=shuffle(pool.filter(x=>wrongBook.includes(itemId(x)))).slice(0,10);
+  else if(mode==='level'){ let lv=LEVELS[state.level-1]; state.list=shuffle(pool.filter(x=>lv.test(x))).slice(0,lv.n); }
+  else if(mode==='custom') state.list=shuffle(customQ).slice(0,10);
+  if(!state.list.length){ toast('呢個模式暫時冇題目'); return; }
+  touchStreak();
+  const labels={practice:'🎯 練習模式',timed:'⏱️ 計時挑戰 · 60秒',weekly:'🏆 每週挑戰賽 · 限時 120 秒',daily:'📅 每日一題',battle:'👥 朋友對戰',hard:'🔥 高手亂鬥',category:'🗂️ 分類挑戰 · '+(opt.cat||''),wrong:'📕 錯題重溫',level:'🗺️ 闖關 · 第 '+state.level+' 關 '+(LEVELS[state.level-1]?LEVELS[state.level-1].name:''),custom:'✍️ 自訂題目挑戰'};
+  document.getElementById('quiz-mode-label').textContent=labels[mode];
+  document.getElementById('quiz-timer').style.display=(mode==='timed'||mode==='weekly')?'inline-block':'none';
+  document.getElementById('timerbar-wrap').style.display=(mode==='timed'||mode==='weekly')?'block':'none';
+  document.getElementById('battle-board').style.display=mode==='battle'?'grid':'none';
+  showView('quiz');
+  if(mode==='timed'||mode==='weekly'){ state.timeLimit=mode==='weekly'?120:60; state.timeLeft=state.timeLimit; tickTimer(); state.timer=setInterval(()=>{state.timeLeft--; tickTimer(); if(state.timeLeft<=0){clearInterval(state.timer); finishGame()}},1000); }
+  if(mode==='battle'){ showTurnScreen(); } else { document.getElementById('turn-screen').style.display='none'; document.getElementById('quiz-main').style.display='block'; renderQuestion(); }
+  updateScoreUI();
+}
+function tickTimer(){
+  document.getElementById('quiz-timer').textContent='⏱ '+state.timeLeft+' 秒';
+  let bar=document.getElementById('timerbar'); bar.style.width=(state.timeLeft/(state.timeLimit||60)*100)+'%'; bar.className=state.timeLeft<=10?'warn':'';
+  if(state.timeLeft<=10) bar.style.background='var(--red)'; else bar.style.background='var(--teal)';
+}
+function showTurnScreen(){
+  document.getElementById('quiz-main').style.display='none';
+  let ts=document.getElementById('turn-screen'); ts.style.display='block';
+  let isP1=state.turn===1;
+  document.getElementById('turn-avatar').textContent=isP1?'🔴':'🔵';
+  document.getElementById('turn-avatar').style.background=isP1?'var(--red)':'#2563EB';
+  document.getElementById('turn-title').textContent='輪到 '+(isP1?'阿強':'阿美');
+  document.getElementById('turn-sub').textContent='第 '+(state.idx+1)+' 題 · 將部手機交俾'+(isP1?'阿強':'阿美')+'，準備好就撳開始。對手唔好偷睇答案呀！';
+  updateBattleBoard();
+}
+function confirmTurn(){ document.getElementById('turn-screen').style.display='none'; document.getElementById('quiz-main').style.display='block'; renderQuestion(); }
+function updateBattleBoard(){
+  document.getElementById('p1-score').textContent=state.p1; document.getElementById('p2-score').textContent=state.p2;
+  document.getElementById('p1-box').classList.toggle('active',state.turn===1);
+  document.getElementById('p2-box').classList.toggle('active',state.turn===2);
+}
+function updateScoreUI(){
+  document.getElementById('quiz-score').textContent='分數 '+state.score+(state.streak>=2?' · 🔥連對 '+state.streak:'');
+  let total=state.mode==='timed'?'∞':state.list.length;
+  document.getElementById('quiz-progress').textContent=state.mode==='daily'?'今日一題':'第 '+(state.idx+1)+' / '+total+' 題';
+  if(state.mode==='battle') updateBattleBoard();
+}
+function renderQuestion(){
+  state.answered=false;
+  let item=state.list[state.idx % state.list.length];
+  if(state.mode==='timed' && state.idx>=state.list.length){ state.list=shuffle(ALL()); state.idx=0; item=state.list[0]; }
+  state.cur=item; state.hintStage=0;
+  document.getElementById('hint-reveal').className='hint-reveal'; document.getElementById('hint-reveal').textContent='';
+  document.getElementById('voice-status').style.display='none';
+  document.getElementById('btn-hint').textContent='💡 提示';
+  updateFavBtn();
+  document.getElementById('q-cat').textContent='歇後語 · '+item.c+'類 · 估下半句';
+  document.getElementById('q-text').innerHTML=escHtml(item.q)+' <em>—— ？</em>';
+  document.getElementById('q-jyut').textContent=item.jq||'';
+  document.getElementById('q-hint').textContent=state.mode==='battle'?('而家係 '+(state.turn===1?'阿強 🔴':'阿美 🔵')+' 答題，答啱 +10 分！'):'諗下個畫面，再揀最啱嘅下半句。唔識可以撳提示、朗讀，或者用語音答。';
+  document.getElementById('feedback').className='feedback'; document.getElementById('feedback').innerHTML='';
+  document.getElementById('next-btn').style.display='none';
+  let others=shuffle(ALL().filter(x=>x.a!==item.a)).slice(0,3).map(x=>x.a);
+  let opts=shuffle([item.a,...others]);
+  let box=document.getElementById('choices'); box.innerHTML='';
+  opts.forEach(opt=>{
+    let b=document.createElement('button'); b.className='choice'; b.innerHTML='<span>'+escHtml(opt)+'</span><span style="opacity:.4">›</span>';
+    b.onclick=()=>answer(b,opt,item); box.appendChild(b);
+  });
+  updateScoreUI();
+}
+function answer(btn,opt,item){
+  if(state.answered) return; state.answered=true;
+  let ok=opt===item.a;
+  state.ansTotal++; if(!ok) state.wrongIds.push(itemId(item));
+  document.querySelectorAll('.choice').forEach(c=>{
+    if(c.textContent.includes(item.a)) c.classList.add('correct');
+    else if(c===btn && !ok) c.classList.add('wrong');
+    else c.classList.add('dim'); c.disabled=true;
+  });
+  let fb=document.getElementById('feedback');
+  if(ok){
+    let pts=state.mode==='timed'?10+Math.max(0,Math.floor(state.timeLeft/10)):10;
+    state.score+=pts; state.correct++; state.streak++; state.bestStreak=Math.max(state.bestStreak,state.streak);
+    if(state.mode==='battle'){ if(state.turn===1)state.p1+=10; else state.p2+=10; }
+    fb.className='feedback show ok'; fb.innerHTML='<b>✅ 啱晒！+'+pts+' 分'+(state.streak>=3?' · 🔥 連對 '+state.streak+' 題！':'')+'</b><p><b>'+escHtml(item.q)+' —— '+escHtml(item.a)+'</b>'+(item.ja?'<br><span style="font-size:13px;font-weight:600">粵拼：'+escHtml(item.ja)+'</span>':'')+'<br>'+escHtml(item.m)+'</p>'+extraHtml(item);
+    if(window.missionEvent) missionEvent('correct',item);
+  }else{
+    state.streak=0;
+    addWrong(item);
+    fb.className='feedback show no'; fb.innerHTML='<b>❌ 唔啱，正確答案係「'+escHtml(item.a)+'」</b><p><b>'+escHtml(item.q)+' —— '+escHtml(item.a)+'</b>'+(item.ja?'<br><span style="font-size:13px;font-weight:600">粵拼：'+escHtml(item.ja)+'</span>':'')+'<br>'+escHtml(item.m)+'</p>'+extraHtml(item)+'<p style="font-size:12px;opacity:.8">📕 呢題已經收咗入錯題本，之後可以重溫。</p>';
+  }
+  let nb=document.getElementById('next-btn'); nb.style.display='block';
+  nb.textContent=(state.mode!=='timed' && state.idx>=state.list.length-1)?'睇結果 🏆':'下一題 →';
+  updateScoreUI();
+  if(state.mode==='timed'||state.mode==='weekly'){ setTimeout(()=>{ if(state.answered) nextQuestion(); },1600); nb.style.display='none'; }
+}
+function nextQuestion(){
+  if(state.mode==='timed'){ state.idx++; renderQuestion(); return; }
+  if(state.mode==='weekly'){ if(state.idx>=state.list.length-1){ finishGame(); return; } state.idx++; renderQuestion(); return; }
+  if(state.idx>=state.list.length-1){ finishGame(); return; }
+  state.idx++;
+  if(state.mode==='battle'){ state.turn=state.turn===1?2:1; showTurnScreen(); }
+  else renderQuestion();
+}
+function finishGame(){
+  clearInterval(state.timer);
+  if(state.score>state.best) state.best=state.score;
+  progress.games++;
+  progress.totalCorrect+= state.mode==='battle' ? (state.p1/10+state.p2/10) : state.correct;
+  progress.bestStreak=Math.max(progress.bestStreak,state.bestStreak);
+  if(state.mode==='timed') progress.bestTimed=Math.max(progress.bestTimed,state.correct);
+  if(state.mode==='daily'&&state.correct) progress.dailyDone[dateStr(new Date())]=true;
+  let lvMsg='';
+  if(state.mode==='level'){
+    let lv=LEVELS[state.level-1];
+    if(state.correct>=lv.pass){
+      if(state.level>=LEVELS.length){ progress.finishedAll=true; lvMsg='👑 你打爆咗最後一關，正式登頂做歇後語大師！'; }
+      else { if(progress.level<state.level+1) progress.level=state.level+1; lvMsg='🎉 過關！第 '+(state.level+1)+' 關「'+LEVELS[state.level].name+'」已經解鎖，去闖關地圖繼續衝啦。'; }
+    } else lvMsg='差少少咋，呢關要答啱 '+lv.pass+' 題先過到關，再試下啦！';
+  }
+  if(state.mode==='weekly') recordWeekly();
+  if(window.missionEvent) missionEvent('finish',null);
+  saveAll(); checkBadges();
+  if(window.postStats)postStats();
+  if(window.showUploadPanel)showUploadPanel();
+  document.getElementById('stat-best').textContent=state.best||'—';
+  document.getElementById('stat-streak').textContent=state.bestStreak;
+  document.getElementById('r-score').textContent=state.score;
+  document.getElementById('r-correct').textContent=state.mode==='battle'?(state.p1/10+state.p2/10)+' 題合計':state.correct;
+  document.getElementById('r-streak').textContent=state.bestStreak;
+  let t='',d='',e='🏆',br=document.getElementById('battle-result'); br.style.display='none';
+  if(state.mode==='daily'){ e=state.correct?'🌟':'🌱'; t=state.correct?'今日一題，難你唔倒！':'今日呢題考起你啦'; d=state.correct?'你答啱咗今日嘅每日一題，聽日再嚟挑戰新題目。':'唔緊要，睇完解釋就學識咗。聽日同一時間再嚟玩每日一題。'; }
+  else if(state.mode==='weekly'){ e='🏆'; t=state.correct>=8?'本週之星，非你莫屬！':state.correct>=5?'本週表現唔錯！':'本週熱身完成！'; d='每週挑戰賽你答啱 '+state.correct+' / '+state.list.length+' 題，攞到 '+state.score+' 分。本週最佳：'+weeklyInfo.best+' 分 —— 隨時再嚟破自己紀錄，星期一換新題組。'; }
+  else if(state.mode==='battle'){
+    br.style.display='block';
+    let winner=state.p1>state.p2?'🔴 阿強贏！':state.p2>state.p1?'🔵 阿美贏！':'🤝 打和！兩個都咁勁';
+    br.innerHTML='<div style="font-size:20px;font-weight:900">'+winner+'</div>阿強：'+state.p1+' 分 &nbsp;·&nbsp; 阿美：'+state.p2+' 分<br><span style="color:var(--muted);font-size:13px">輸嗰個請飲檸茶，唔准走數 🍋</span>';
+    t=winner; d='10 題對戰完畢，多謝兩位參賽者！'; e='👥';
+  } else if(state.mode==='timed'){ e='⏱️'; t=state.correct>=10?'快手快腦，犀利！':state.correct>=5?'唔錯，越玩越快！':'手慢咗少少，再嚟！'; d='60 秒入面你答啱咗 '+state.correct+' 題，攞到 '+state.score+' 分。再挑戰，睇下破唔破到自己紀錄。'; }
+  else { let total=state.list.length; e=state.correct>=9?'🏆':state.correct>=7?'🎉':state.correct>=4?'💪':'🌱'; t=state.correct>=9?'歇後語達人！':state.correct>=7?'好勁，差少少滿分！':state.correct>=4?'唔錯，學到唔少！':'熱身完畢，再嚟過！'; d='你答啱 '+state.correct+' / '+total+' 題。撳下面去圖鑑溫下書，下次實更高分。'; }
+  if(lvMsg) d=d+' '+lvMsg;
+  const modeNames={practice:'練習模式',timed:'計時挑戰',weekly:'每週挑戰賽',daily:'每日一題',battle:'朋友對戰',hard:'高手亂鬥',category:'分類挑戰',wrong:'錯題重溫',level:'闖關地圖',custom:'自訂挑戰'};
+  lastResult={score:state.score,correct:state.correct,streak:state.bestStreak,title:t,modeName:modeNames[state.mode]||'練習模式'};
+  document.getElementById('share-area').style.display='none';
+  document.getElementById('result-emoji').textContent=e;
+  document.getElementById('result-title').textContent=t;
+  document.getElementById('result-desc').textContent=d;
+  showView('result');
+}
+function restartLast(){ startGame(state.lastMode,state.lastOpt||{}); }
+function quitGame(){ clearInterval(state.timer); showView('home'); }
+function setCat(el){ document.querySelectorAll('#gal-chips .chip').forEach(c=>c.classList.remove('on')); el.classList.add('on'); galCat=el.dataset.cat; renderGallery(); }
+function renderGallery(){
+  let kw=(document.getElementById('gal-search').value||'').trim();
+  let list=ALL().filter(x=>(galCat==='all'||x.c===galCat)&&(!kw||x.q.includes(kw)||x.a.includes(kw)||x.m.includes(kw)));
+  let box=document.getElementById('gal-list'); box.innerHTML=list.length?'':'<p style="color:var(--muted);text-align:center;padding:20px">搵唔到喎，試下打其他字。</p>';
+  list.forEach(x=>{
+    let isFav=favs.includes(itemId(x));
+    let b=document.createElement('div'); b.className='gal-item';
+    b.innerHTML='<strong>'+escHtml(x.q)+'</strong> —— <span class="ans">'+escHtml(x.a)+'</span> <button class="fav-btn" title="收藏">'+(isFav?'⭐':'☆')+'</button><button class="fav-btn" title="朗讀">🔊</button><button class="fav-btn rep-btn" title="報錯">🚩</button><span style="float:right;color:var(--muted)">▾</span>'+(x.jq?'<div class="jyut">'+escHtml(x.jq)+' —— '+escHtml(x.ja)+'</div>':'')+'<p>'+escHtml(x.m)+'<br><span style="font-size:11px;background:var(--amber-l);padding:2px 8px;border-radius:999px">'+escHtml(x.c)+'類</span>'+(x.custom?' <span style="font-size:11px;background:var(--teal-l);padding:2px 8px;border-radius:999px">自訂</span>':'')+extraHtml(x)+'</p>';
+    let btns=b.querySelectorAll('.fav-btn');
+    btns[0].onclick=(e)=>{e.stopPropagation();toggleFav(x);renderGallery();};
+    btns[1].onclick=(e)=>{e.stopPropagation();speakText(x.q+'。答案係：'+x.a+'。'+x.m);};
+    let rb=b.querySelector('.rep-btn'); if(rb) rb.onclick=(e)=>{e.stopPropagation();openReport(x);};
+    b.onclick=()=>b.classList.toggle('open'); box.appendChild(b);
+  });
+}
+renderGallery();
+</script>
+<script>
+/* ===== 典故＋例句＋粵拼（EXTRA 與 DATA 同序，一一對應） ===== */
+const EXTRA=[
+["lou5 syu2 laai1 gwai1","m4 zi1 dim2 jap6 sau2","源自日常觀察：龜殼圓滑無把手，老鼠想拉都無從落手。","份計劃書千頭萬緒，我老鼠拉龜，唔知點入手。"],
+["maang4 gung1 sik6 tong1 jyun2","sam1 zung1 jau5 sou3","盲人食湯丸，雖然睇唔到碗入面有幾多粒，但食落肚自然知數。","佢冇出聲，但盲公食湯丸，心中有數。"],
+["wong4 pei4 syu6 liu5 go1","m4 suk6 m4 sik6","了哥（八哥）識揀熟透嘅黃皮先食，未熟嘅唔會啄。","佢做生意好揀擇，黃皮樹了哥，唔熟唔食。"],
+["si2 haang1 gwaan1 dou1","man4 jau6 m4 dak1 mou5 jau6 m4 dak1","關刀跌落屎坑：拎嚟寫字唔得（文），拎嚟打仗又污糟唔得（武）。","佢份人屎坑關刀，文又唔得，武又唔得。"],
+["aa3 bang1 giu3 gau2","jyut6 giu3 jyut6 zau2","阿崩即崩牙佬，叫狗時發音唔清，狗愈聽愈走。","你咁鬧佢都冇用，阿崩叫狗，越叫越走。"],
+["lou5 syu2 jap6 fung1 soeng1","loeng5 tau4 sau6 hei3","舊式風箱兩頭出風，老鼠入咗去，兩邊都畀風吹住受氣。","佢夾喺兩邊中間，老鼠入風箱，兩頭受氣。"],
+["gaak3 je6 jau4 zaa3 gwai2","mou5 saai3 fo2 hei3","油炸鬼（油條）要即炸即食先脆，隔夜就淋晒、冇晒熱氣火氣。","鬧完一場，佢隔夜油炸鬼，冇晒火氣。"],
+["maang4 tau4 wu1 jing4","lyun6 gam3 zong6","烏蠅無方向咁亂飛亂撞，因而有此語。","唔好盲頭烏蠅亂咁撞，先諗清楚先。"],
+["dou3 se2 lo4 haai5","gaau2 dou3 cat1 gwok3 gam3 lyun6","一籮蟹倒瀉落地，啲蟹四散亂爬，場面大亂。","個場冇人主持，倒瀉籮蟹，搞到七國咁亂。"],
+["cong4 haa6 dai2 pek3 caai4","zong6 baan2","床下底空間矮，舉起斧頭劈柴就會撞到床板。","喺咁細嘅地方開工，床下底劈柴，實撞板。"],
+["fei1 gei1 daa2 gaau1","gou1 dau3","喺飛機上打交即高空鬥毆，「高鬥」諧音「高竇」。","佢要求好高，飛機打交，高竇到不得了。"],
+["haam4 jyu2 baak6 coi3","gok3 jau5 so2 hou3","出自俗語「鹹魚白菜也好好味」，平凡食物各有所好、各有滋味。","鹹魚白菜，各有所好，唔好勉強人。"],
+["can4 nin4 zung1 cou2 joek6","faat3 laan6 zaa1","中草藥擺得耐會發霉爛渣，取其諧音，引申為耍賴發脾氣。","輸咗就陳年中草藥，發爛渣，冇品。"],
+["maai6 jyu2 lou2 sai2 san1","mou5 saai3 seng1 hei3","賣魚佬成身魚腥味，洗乾淨身就冇晒腥味，「腥氣」諧音「聲氣」。","佢走咗之後賣魚佬洗身，冇晒聲氣。"],
+["daan1 ngaan5 zai2 tai2 lou5 po4","jat1 ngaan5 tai2 saai3","得一隻眼嘅人，一眼就睇晒眼前嘅嘢，無遮無掩。","啲數目單眼仔睇老婆，一眼睇晒。"],
+["aa2 zai2 sik6 wong4 lin4","jau5 fu2 zi6 gei2 zi1","黃蓮（黃連）極苦，啞仔食咗，有苦都講唔出聲。","佢啞仔食黃蓮，有苦自己知。"],
+["nai4 pou4 saat3 gwo3 gong1","zi6 san1 naan4 bou2","泥做嘅菩薩過江，入水即溶，連自己都保唔住。","我而家泥菩薩過江，自身難保，幫唔到你。"],
+["gau2 ngaau5 leoi5 dung6 ban1","bat1 sik1 hou2 jan4 sam1","相傳呂洞賓助書生苟杳成家立業，苟杳卻忘恩負義；「苟杳」諧音「狗咬」，因而流傳此語。","我好心幫佢，點知狗咬呂洞賓，不識好人心。"],
+["zyu1 baat3 gaai3 ziu3 geng3","loeng5 tau4 m4 hai6 jan4","出自《西遊記》：豬八戒樣貌似豬，照鏡內外都唔係人形。","佢兩邊都得罪晒，豬八戒照鏡，兩頭唔係人。"],
+["zau1 jyu4 daa2 wong4 goi3","jat1 go3 jyun6 daa2 jat1 go3 jyun6 ngaai4","出自《三國演義》赤壁之戰：周瑜打黃蓋係苦肉計，一個願打、一個願捱，呃曹操中計。","佢哋兩個周瑜打黃蓋，一個願打，一個願捱，外人唔好插手。"],
+["goeng1 taai3 gung1 diu3 jyu4","jyun6 ze2 soeng5 diu3","傳說姜太公用直鈎釣魚，唔用魚餌，願意嘅魚自己上釣。","呢啲招生廣告，姜太公釣魚，願者上釣。"],
+["wo4 soeng2 daa2 saan3","mou4 faat3 mou4 tin1","和尚剃光頭（無髮），打傘遮住天（無天），「髮」諧音「法」。","佢和尚打傘，無法無天，冇人管得住。"],
+["ngoi6 saang1 daa2 dang1 lung4","ziu3 gau6","外甥打燈籠照住舅父，「照舅」諧音「照舊」。","今年安排外甥打燈籠，照舊。"],
+["hung2 fu1 zi2 bun1 uk1","zing6 hai6 syu1","孔夫子屋企最多書，搬屋搬嚟搬去全部係書，「書」諧音「輸」。","佢今晚孔夫子搬屋，淨係輸。"],
+["sau3 coi4 jyu6 dou3 bing1","jau5 lei5 syut3 bat1 cing1","語出俗語「秀才遇到兵，有理說不清」：讀書人同大兵講道理，點講都講唔通。","同佢拗冇用，秀才遇到兵，有理說不清。"],
+["zuk1 laam4 daa2 seoi2","jat1 coeng4 hung1","竹籃有窿，打水上嚟全部漏走；成語亦作「竹籃打水一場空」。","忙咗成日，竹籃打水，一場空。"],
+["tit3 gung1 gai1","jat1 mou4 bat1 bat6","鐵鑄嘅公雞，一條毛都拔唔出嚟，引申形容人孤寒。","佢出名鐵公雞，一毛不拔。"],
+["maau1 huk1 lou5 syu2","gaa2 ci4 bei1","貓係老鼠嘅天敵，貓對住老鼠喊，點會係真心？","佢貓哭老鼠，假慈悲，唔好信。"],
+["wong4 syu2 long4 bei2 gai1 baai3 nin4","bat1 on1 hou2 sam1","黃鼠狼（黃鼬）最鍾意偷食雞，去雞屋拜年實冇好意。","佢無端端咁熱情，黃鼠狼畀雞拜年，不安好心。"],
+["jit6 wok6 soeng6 ge3 maa5 ngai5","gap1 dou3 tyun4 tyun4 zyun3","螞蟻跌落熱鑊，燙到周圍走，因而形容人焦急。","等緊放榜，佢熱鑊上嘅螞蟻，急到團團轉。"],
+["deoi3 ngau4 taan4 kam4","baak6 fai3 sam1 gei1","出自漢代牟融《理惑論》典故：公明儀對牛彈琴，牛無動於衷。","同佢講藝術，簡直對牛彈琴，白費心機。"],
+["waa6 se4 tim1 zuk1","do1 ci2 jat1 geoi2","出自《戰國策》：楚人比賽畫蛇，先畫完嗰個仲要幫蛇添腳，結果輸咗。","篇文已經好好，唔好畫蛇添足，多此一舉。"],
+["sau2 zyu1 doi6 tou3","dang2 wan6 dou3","出自《韓非子》：宋國農夫見兔仔撞樹死，之後守住樹樁等兔。","唔好守株待兔等運到，主動出擊啦。"],
+["wu4 gaa2 fu2 wai1","ze3 sai3 haa1 jan4","出自《戰國策》：狐狸借老虎嘅威勢，嚇走百獸。","佢狐假虎威，借勢蝦人。"],
+["san4 toi4 maau1 si2","san4 zang1 gwai2 jim3","貓屎拉喺神台上，污糟邋遢，神同鬼都憎。","佢啲行為神台貓屎，神憎鬼厭。"],
+["wong4 dai3 neoi2","m4 jau1 gaa3","皇帝嘅女兒身份尊貴，點會嫁唔出？","佢條件咁好，皇帝女唔憂嫁。"],
+["sau6 sing1 gung1 diu3 geng2","jim4 meng6 coeng4","壽星公係長壽象徵，仲要吊頸即係嫌命長。","咁危險都去玩，壽星公吊頸，嫌命長。"],
+["man6 wo4 soeng2 ze3 so1","do1 ci2 jat1 geoi2","和尚光頭無頭髮，點會有梳？問佢借梳係多餘。","問和尚借梳，多此一舉。"],
+["fung1 ceoi1 gai1 daan2 hok3","coi4 saan3 jan4 on1 lok6","雞蛋食完剩殼畀風吹走；俗語「風吹雞蛋殼，財散人安樂」，係破財之後安慰自己嘅講法。","錢使咗就算啦，風吹雞蛋殼，財散人安樂。"],
+["sap6 ji6 jyut6 gaai3 coi3","jau5 sam1","芥菜到十二月就起菜心，「有心」即起咗心。","佢十二月芥菜，有心啦，特登嚟探我。"],
+["gai1 sik6 fong3 gwong1 cung4","sam1 zi1 tou5 ming4","放光蟲即螢火蟲，雞食咗落肚，肚入面發光，自己最清楚。","佢雞食放光蟲，心知肚明，只係唔講出嚟。"],
+["lat1 sing4 maa5 lau1","mou5 wong4 gun2","馬騮甩咗條繩就冇人綁得住，周圍走。","老師一走，班學生甩繩馬騮，冇王管。"],
+["mou5 ji5 tang4 gip1","kaau3 tok3","舊式藤喼（藤箱）無手抽（耳），要靠人成個托起。","佢做嘢冇耳藤喼，靠托，要人幫手。"],
+["maang4 lou2 hoi1 dang1","baak6 fai3 sam1 gei1","盲人開燈，自己都睇唔到，開嚟白費。","你咁做盲佬開燈，白費心機。"],
+["gun1 coi4 pou3 baai3 san4","soeng2 jan4 sei2","棺材舖靠喪事生意，拜神祈求生意興隆，即係想多人死。","佢棺材舖拜神，想人死，先有生意。"],
+["tip3 cin4 maai5 naan4 sau6","zi6 tou2 fu2 hek3","字面意思：畀錢買難受返嚟，梗係自討苦吃。","你咁做貼錢買難受，自討苦吃。"],
+["mou4 ngaa4 lou5 fu2","dak1 go3 joeng2","老虎冇咗牙，得返個兇樣，咬唔到人。","佢無牙老虎，得個樣，唔使驚。"],
+["tin4 gai1 gwo3 ho4","gok3 gu3 gok3","田雞（青蛙）過河，各自游水，各自顧自己。","到咗危急關頭，田雞過河，各顧各。"],
+["aa3 po4 zau2 dak1 faai3","jat1 ding6 jau5 gu2 gwaai3","亞婆年紀大、一向行得慢，若然突然走得快，必定有唔尋常嘅事。","平時咁靜嘅佢突然咁積極，亞婆走得快，一定有古怪。"],
+["zuk1 zik1 aap3","mou4 sam1 gon1","竹織嘅鴨係空心工藝品，無心無肝；「心肝」引申為良心。","佢竹織鴨，無心肝，唔念舊情。"],
+["faan1 syu4 dit3 lok6 zou3","goi1 wui1","番薯跌入灶（火爐）會畀火煨熟；「煨」喺廣東話又有「衰、抵死」之意。","邊個叫佢唔聽人講，番薯跌落灶，該煨。"],
+["bo1 lo4 gai1","kaau3 ci1","菠蘿雞係粵菜，醬汁要黐住雞肉先入味；「黐」引申為靠黐著數。","佢菠蘿雞，靠黐，成日黐住人哋食飯。"],
+["si2 haang1 sek6 tau4","jau6 cau3 jau6 ngaang6","屎坑入面嚿石頭，又臭又硬，點講都唔郁。","佢屎坑石頭，又臭又硬，點勸都唔聽。"],
+["maai6 bou3 m4 daai3 cek3","cyun4 sam1 bat1 loeng4","賣布唔帶尺即存心唔「量」布，「量」諧音「良」。","佢賣布唔帶尺，存心不良，呃秤。"],
+["mou5 jim2 gai1 lung4","zi6 ceot1 zi6 jap6","雞籠冇掩（蓋），啲雞鍾意出就出、入就入。","呢度冇掩雞籠，自出自入，冇人理。"],
+["gwai6 dei6 wai3 zyu1 naa2","tai2 cin4 fan6 soeng6","餵豬乸（母豬）要跪低屈就，幾辛苦都做，全為錢。","份工幾難頂佢都做，跪地餵豬乸，睇錢份上。"],
+["sap1 seoi2 min4 faa1","mou5 dak1 taan4","棉花濕咗水就彈唔起；「彈」又解挑剔，冇得彈即無可挑剔。","呢件產品濕水棉花，冇得彈。"],
+["sap1 seoi2 paau3 zoeng2","dim2 dou1 m4 hoeng2","炮仗（爆竹）濕咗水，點火都唔著、唔響。","問佢咩都唔出聲，濕水炮仗，點都唔響。"],
+["laang5 hong2 daam1 zuk1 gon1","zik6 ceot1 zik6 jap6","冷巷（窄巷）又窄又直，擔住長竹竿轉唔到彎，只可直入直出。","佢份人冷巷擔竹竿，直出直入，唔識轉彎。"],
+["tit3 muk6 zan1 daa2 zai2","daai6 hon6 daa2 sai3 hon6","鐵木真即成吉思汗，係蒙古「大汗」（君主）；打仔流嘅係另一種「汗」，純屬文字遊戲。","鐵木真打仔，大汗打細汗，呢啲係食字笑話。"],
+["lou5 wo4 soeng2 nim6 ging1","jau5 hau2 mou4 sam1","老和尚唸經唸到滾瓜爛熟，口就唸，心未必喺度。","佢應承人嗰陣老和尚唸經，有口無心。"],
+["taai3 gung1 fan1 zyu1 juk6","jan4 jan4 jau5 fan6","傳說姜太公分豬肉嗰陣，人人有份，分配公平。","今次分獎金太公分豬肉，人人有份。"],
+["lau4 bei6 ze3 ging1 zau1","jau5 ze3 mou4 waan4","出自《三國演義》：劉備向孫權借荊州，借咗之後一直唔還。","佢借錢劉備借荊州，有借無還。"],
+["gwaan1 gung1 min6 cin4 saa2 daai6 dou1","bat1 zi6 loeng6 lik6","關公係使大刀（青龍偃月刀）嘅高手，喺佢面前耍大刀即班門弄斧。","喺大師面前表演，關公面前耍大刀，不自量力。"],
+["zoeng1 fei1 sik6 dau6 ngaa4","siu2 coi3 jat1 dip6","張飛食量大，食豆芽呢啲小菜，一碟仔就搞掂。","呢啲小事對佢嚟講，張飛食豆芽，小菜一碟。"],
+["baau1 gung1 sam2 on3","tit3 min6 mou4 si1","包公（包拯）係北宋名臣，審案出名公正，鐵面無私。","佢做裁判包公審案，鐵面無私。"],
+["lam4 cung1 soeng5 loeng4 saan1","gun1 bik1 man4 faan2","出自《水滸傳》：林沖畀高俅迫害到走投無路，先上梁山。","佢係畀人迫到絕路，林沖上梁山，官逼民反。"],
+["syun1 ng6 hung1 faan1 gan1 dau2","sap6 maan6 baat3 cin1 lei5","出自《西遊記》：孫悟空一個筋斗雲就飛十萬八千里。","佢去到孫悟空翻筋斗，十萬八千里咁遠。"],
+["zyu1 baat3 gaai3 bui3 sik1 fu5","hek3 lik6 bat1 tou2 hou2","出自《西遊記》高老莊情節：豬八戒背媳婦，辛苦又唔討好。","佢豬八戒背媳婦，吃力不討好。"],
+["baak6 gwat1 zing1 bei2 tong4 zang1 sung3 faan6","gaa2 sam1 gaa2 ji3","出自《西遊記》三打白骨精：白骨精化身送飯，想捉唐僧。","佢白骨精畀唐僧送飯，假心假意，小心啲。"],
+["wong4 po4 maai6 gwaa1","zi6 maai6 zi6 kwaa1","出自宋代俗語：王婆賣瓜，自賣自誇，讚自己啲瓜最甜。","佢王婆賣瓜，自賣自誇。"],
+["baat3 sin1 gwo3 hoi2","gok3 hin2 san4 tung1","出自八仙傳說（《東遊記》等）：八仙過海，各人出自己嘅法寶同本事。","大家八仙過海，各顯神通啦。"],
+["hon4 seon3 dim2 bing1","do1 do1 jik1 sin6","出自《史記》韓信典故：劉邦問佢帶得幾多兵，佢答多多益善。","人手方面韓信點兵，多多益善。"],
+["cou4 cou1 saat3 waa4 to4","wai5 zat6 gei6 ji1","出自《三國演義》：曹操疑心華佗，將佢下獄害死，後來自己頭風發作無人醫。","佢唔肯睇醫生，曹操殺華佗，諱疾忌醫。"],
+["lou5 syu2 gwo3 gaai1","jan4 jan4 haam3 daa2","老鼠人人憎，過街人人喊打；成語亦作「老鼠過街，人人喊打」。","佢做咗啲咁嘅事，而家老鼠過街，人人喊打。"],
+["pong4 haai5 gwo3 gaai1","waang4 hang4 baa3 dou6","螃蟹天生打橫行，過街都橫衝直撞。","佢開車螃蟹過街，橫行霸道。"],
+["gau2 zuk1 lou5 syu2","do1 gun2 haan4 si6","捉老鼠本來係貓嘅本份，狗去捉即係越界多事。","唔關你事就唔好理，狗捉老鼠，多管閒事。"],
+["hau4 zi2 laau4 jyut6","hung1 mong4 jat1 coeng4","出自佛經寓言：猴子見到水中月，以為月亮跌落水，連環落水撈月。","佢猴子撈月，空忙一場。"],
+["gai1 tung4 aap3 gong2","ngaan5 luk1 luk1","雞同鴨語言唔通，講極都唔明，唯有你眼望我眼。","我同佢雞同鴨講，眼碌碌，溝通唔到。"],
+["joeng4 jap6 fu2 hau2","jau5 heoi3 mou4 wui4","羊入咗老虎口，實畀食咗，冇得返出嚟。","嗰度咁危險，羊入虎口，有去無回。"],
+["gai1 fei1 daan2 daa2","loeng5 tau4 hung1","雞飛走、蛋打爛，兩樣都冇晒。","投資失敗，雞飛蛋打，兩頭空。"],
+["cing1 ting4 dim2 seoi2","biu2 min6 gung1 fu1","蜻蜓喺水面輕輕一點就飛走，唔會深入。","佢做研究蜻蜓點水，表面功夫。"],
+["wat6 pong5 soeng1 zaang1","jyu4 jung1 dak1 lei6","出自《戰國策》：鷸鳥啄蚌，蚌夾住鷸嘴，漁翁唔使出力就捉晒兩個。","你哋鷸蚌相爭，漁翁得利，便宜咗對手。"],
+["coeng4 tau4 cou2","ceoi4 fung1 dou2","牆頭嘅草隨風兩邊倒，無立場。","佢牆頭草，隨風倒，冇立場。"],
+["tyun5 sin3 fung1 zang1","mou4 jing2 mou4 zung1","風箏斷咗線，飛到無影無蹤，搵都搵唔返。","佢走咗之後斷線風箏，無影無蹤。"],
+["mun4 laa3 tai2 jan4","tai2 bin2 jan4","喺門罅（門縫）度睇人，睇到嘅人都係扁嘅。","你門罅睇人，睇扁人，唔好咁偏見。"],
+["caa4 wu2 zyu2 gaau2 zi2","jau5 fo3 dou2 m4 ceot1","茶壺個嘴太細，入面啲餃子點都倒唔出嚟。","佢茶壺煮餃子，有貨倒唔出，講唔出心入面嘅嘢。"],
+["daai6 paau3 daa2 man1","daai6 coi4 siu2 jung6","用大炮去打一隻蚊，威力同目標完全唔成比例。","請個專家做呢啲小事，大炮打蚊，大材小用。"],
+["muk6 zoeng6 daai3 gaa1","zi6 zok3 zi6 sau6","枷係木匠自己造嘅刑具，結果戴返喺自己身上。","佢設局害人，最終木匠戴枷，自作自受。"],
+["daai6 tou5 po4 gwo3 duk6 muk6 kiu4","ting5 ji4 zau2 him2","大肚婆「挺」住個大肚過獨木橋，險象環生。","佢大肚婆過獨木橋，挺而走險。"],
+["wong4 lin4 syu6 haa6 taan4 kam4","fu2 zung1 zok3 lok6","黃連本身苦到極，喺樹下彈琴即係苦入面搵樂趣。","環境幾差佢都笑得出，黃連樹下彈琴，苦中作樂。"],
+["cong4 haa6 dai2 ceoi1 laa3 baa1","dai1 sing1 haa6 hei3","床下底又矮又焗，要屈低身吹喇叭，聲都低埋。","佢求人嗰陣床下底吹喇叭，低聲下氣。"],
+["mun4 laa3 ceoi1 laa3 baa1","ming4 sing1 zoi6 ngoi6","喺門罅吹喇叭，聲傳到出面，「鳴」諧音「名」。","佢門罅吹喇叭，名聲在外。"],
+["zo6 fei1 gei1 ceoi1 laa3 baa1","gou1 diu6","喺飛機上面吹喇叭，位置又高、聲調又高，即係「高調」。","佢做事坐飛機吹喇叭，高調到不得了。"],
+["saan1 cou2 joek6","ngap1 dak1 zau6 ngap1","山草藥隨手摘嚟就用，無考究，引申講嘢隨口噏。","佢山草藥，噏得就噏，唔好盡信。"],
+["seoi2 gwai2 sing1 sing4 wong4","sing1 ne1","水鬼係低級鬼，升做城隍即連升幾級；「呢」取自英文 level。","佢三年升三次，水鬼升城隍，升呢啦。"],
+["nai4 seoi2 lou2 hoi1 mun4 hau2","gwo3 dak1 zi6 gei2 gwo3 dak1 jan4","泥水佬（泥水匠）起門口，會開到自己同人哋都出入到。","做人要泥水佬開門口，過得自己過得人。"],
+["fei1 ngo4 pok3 fo2","zi6 ceoi2 mit6 mong4","飛蛾見到火光就撲埋去，結果燒死自己。","佢明知危險都去，飛蛾撲火，自取滅亡。"],
+["bin2 daam1 ceoi1 fo2","jat1 hiu3 bat1 tung1","扁擔係實心嘅，拎嚟吹火，一個窿都無，點吹都唔通。","佢對電腦扁擔吹火，一竅不通。"],
+["laai3 haa4 maa4 soeng2 sik6 tin1 ngo4 juk6","ci1 sam1 mong5 soeng2","癩蛤蟆（蟾蜍）想食天鵝肉，根本無可能。","佢癩蛤蟆想食天鵝肉，痴心妄想。"],
+["aa3 mau6 zing2 beng2","mou5 go2 joeng6 zing2 go2 joeng6","「阿茂」係舊時對戇直人嘅稱呼；阿茂整餅，冇嗰樣材料就整嗰樣，整極唔成樣。","佢阿茂整餅，冇嗰樣整嗰樣，多餘。"],
+["wong4 daai6 sin1","jau5 kau4 bit1 jing3","黃大仙祠（嗇色園黃大仙祠）出名靈驗，善信有求必應。","佢好幫得手，黃大仙咁有求必應。"],
+["gwaan1 gung1 sat1 ging1 zau1","taai3 daai6 ji3","出自《三國演義》：關羽守荊州，一時大意輕敵，畀呂蒙偷襲攞返荊州。","佢一時疏忽，關公失荊州，太大意。"],
+["ceoi4 syu3 jap6 cou4 jing4","jat1 jin4 bat1 faat3","出自《三國演義》：徐庶被迫入曹營，發誓終身唔為曹操獻一計。","佢去咗對家公司之後徐庶入曹營，一言不發。"],
+["zyu1 got3 loeng6 cou2 syun4 ze3 zin3","mun5 zoi3 ji4 gwai1","出自《三國演義》：諸葛亮趁大霧用草船向曹軍「借」到十萬支箭。","佢今次諸葛亮草船借箭，滿載而歸。"],
+["zoeng1 fei1 cyun1 zam1","daai6 ngaan5 dang3 siu2 ngaan5","張飛係粗人一個，穿針要用大眼對住細針孔，大眼瞪小眼。","兩個人張飛穿針，大眼瞪小眼，唔知點算。"],
+["mou5 cung4 daa2 fu2","ngai6 gou1 jan4 daam2 daai6","出自《水滸傳》：武松喺景陽岡赤手空拳打死老虎。","佢武松打虎，藝高人膽大。"],
+["syun1 ng6 hung1 daai6 naau6 tin1 gung1","faan1 tin1 fuk1 dei6","出自《西遊記》：孫悟空大鬧天宮，搞到天庭天翻地覆。","班細路孫悟空大鬧天宮，翻天覆地。"],
+["aa3 dau2 taai3 zi2","fu4 m4 hei2","阿斗即劉禪，劉備個仔，幾有能臣扶助都做唔成大事。","佢阿斗太子，扶唔起，幾好嘅資源都嘥晒。"],
+["lau4 sin4","lok6 bat1 si1 suk6","出自《三國演義》：劉禪亡國後去咗洛陽，話自己樂而忘返、唔思蜀國。","佢去咗外國之後劉禪咁，樂不思蜀。"],
+["hong6 jyu5 zi6 man5 wu1 gong1","mou4 ngaan4 gin3 gong1 dung1 fu6 lou5","出自《史記》：項羽兵敗退到烏江邊，覺得無面目返江東見父老，自刎而死。","佢輸到項羽自刎烏江，無顏見江東父老。"],
+["ngok6 fei1 bui3 zek3 ci3 zi6","zing1 zung1 bou3 gwok3","相傳岳飛母親喺佢背脊刺上「精忠報國」四字，勉勵佢忠心報國。","佢以岳飛背脊刺字，精忠報國自勉。"],
+["si1 maa5 gwong1 zaap3 gong1","gap1 zung1 saang1 zi3","出自《宋史》：司馬光細個嗰陣，有小童跌落大水缸，佢拎石頭砸破個缸救人。","佢司馬光砸缸，急中生智救咗大家。"],
+["daai6 jyu5 zi6 seoi2","saam1 gwo3 gaa1 mun4 ji4 bat1 jap6","出自《史記》：大禹治水十三年，三次經過自己屋企門口都唔入去。","佢大禹治水，三過家門而不入，一心工作。"],
+["jip6 gung1 hou3 lung4","biu2 leoi5 bat1 jat1","出自漢代劉向《新序》：葉公口口聲聲話鍾意龍，真龍嚟到就嚇到走。","佢葉公好龍，表裡不一。"],
+["zeoi3 jung1 zi1 ji3","bat1 zoi6 zau2","出自歐陽修《醉翁亭記》：「醉翁之意不在酒」，意思唔喺酒度。","佢嚟飲茶係醉翁之意，不在酒，另有目的。"],
+["jat1 jan4 dak1 dou6","gai1 hyun2 sing1 tin1","傳說漢朝淮南王劉安煉丹成仙，連屋企啲雞狗食咗丹藥都跟住升天。","佢升咗職之後，一人得道，雞犬升天，身邊人人有著數。"],
+["zeng6 jan4 maai5 lei5","sei2 sau2 kwai1 geoi2","出自《韓非子》：鄭國人買鞋，只信自己量落嘅尺碼，唔肯用隻腳試。","佢鄭人買履，死守規矩，唔識變通。"],
+["san1 gun1 soeng5 jam6","saam1 baa2 fo2","俗語「新官上任三把火」：新官上任頭陣子，總會做幾件大事嚟立威。","新老細新官上任，三把火，個個都緊張。"],
+["gwaan1 gung1 zau2 mak6 sing4","daai6 naan6 lam4 tau4","出自《三國演義》：關羽敗走麥城，最後畀孫權擒殺。","佢而家關公走麥城，大難臨頭。"],
+["ngau1 cin3 soeng4 daam2","jan2 juk6 fu6 zung6","出自《史記》：越王勾踐戰敗後臥薪嘗膽，日日提醒自己勿忘亡國之恥，最後復國。","佢勾踐嘗膽，忍辱負重，等機會翻身。"],
+["tin4 gei6 coi3 maa5","ceot1 kei4 zai3 sing3","出自《史記》：孫臏為田忌出謀，用下等馬對上等馬，再用上、中等馬贏返其餘兩場。","佢田忌賽馬，出奇制勝。"],
+["ziu6 gou1 zi2 luk6 wai4 maa5","din1 dou2 hak1 baak6","出自《史記》：秦朝趙高牽隻鹿上殿，硬話係馬，睇下邊個大臣敢出聲。","佢趙高指鹿為馬，顛倒黑白。"],
+["sei2 gai1 caang3 faan6 goi3","sei2 caang3","死咗嘅雞，啲爪僵硬，仲撐住個飯蓋唔肯放。","佢明知錯都死雞撐飯蓋，死撐。"],
+["saan1 zung1 mou4 lou5 fu2","maa5 lau1 cing1 daai6 wong4","山入面冇咗老虎，馬騮就自封大王；俗語「山中無老虎，猴子稱大王」。","老闆唔喺度，山中無老虎，馬騮稱大王。"],
+["se4 tan1 zoeng6","jan4 sam1 bat1 zuk1","完整講法係「人心不足蛇吞象」：蛇想吞落成隻大象，貪心到離譜。","佢蛇吞象，人心不足，幾多都唔夠。"],
+["tong4 long4 bou6 sim4","wong4 zoek3 zoi6 hau6","語出《莊子》螳螂捕蟬嘅寓言：螳螂只顧捕蟬，唔知黃雀喺後面。","佢螳螂捕蟬，黃雀在後，畀人喺後面算計。"],
+["wu4 lei4 mei5 baa1","cong4 m4 zyu6","狐狸扮人扮到幾似，條尾巴總會露出嚟。","佢講大話，狐狸尾巴藏唔住，露出嚟啦。"],
+["fu2 tau4 se4 mei5","jau5 tau4 mou5 mei5","開頭係老虎頭咁威猛，結尾變蛇尾咁潺。","個計劃虎頭蛇尾，有頭冇尾。"],
+["ngau4 tau4","m4 daap3 maa5 zeoi2","牛頭點會搭得上馬嘴？兩樣嘢完全唔相干。","佢答問題牛頭唔搭馬嘴，唔知講乜。"],
+["se4 syu2 jat1 wo1","mou5 go3 hou2 jan4","蛇同老鼠匿埋同一竇，全部都係害人嘅嘢。","嗰班人蛇鼠一窩，冇個好人。"],
+["lung4 jau4 cin2 seoi2","zou1 haa1 hei3","完整講法「龍游淺水遭蝦戲」：龍去到淺水，連蝦仔都敢蝦佢。","佢失勢之後龍游淺水，遭蝦戲。"],
+["maa4 zoek3 seoi1 siu2","ng5 zong6 keoi4 cyun4","俗語「麻雀雖小，五臟俱全」：麻雀身軀細細，心肝脾肺腎樣樣齊全。","間舖麻雀雖小，五臟俱全。"],
+["tou3 zai2 mei5","zoeng2 m4 dou3","兔仔條尾巴天生短短哋，點都長唔大。","佢嘅熱情兔仔尾，長唔到，好快就冷卻。"],
+["juk6 baau1 daa2 gau2","jau5 heoi3 mou4 wui4","用肉包掟狗，梗係畀狗食埋，點會返嚟？","啲錢借咗出去，肉包打狗，有去無回。"],
+["zeng2 dai2 zi1 waa1","bat1 zi1 tin1 gou1 dei6 hau5","出自《莊子》：青蛙住喺井底，見到嘅天得井口咁大。","佢井底之蛙，不知天高地厚。"],
+["sei2 ngau4","jat1 bin1 geng2","牛死咗，條頸僵硬歪埋一邊，唔會直返。","佢死牛一邊頸，點都唔肯認錯。"],
+["ngau4 gaang1 tin4 maa5 sik6 guk1","lou5 dau6 zaan6 cin4 zai2 hoeng2 fuk1","牛辛辛苦苦耕田，食穀嘅反而係馬；引申老豆辛苦賺錢，仔女坐享其成。","牛耕田，馬食穀，老豆賺錢仔享福，講中晒。"],
+["fu2 lok6 ping4 joeng4","bei2 gau2 haa1","完整講法「虎落平陽被犬欺」：老虎離開山頭落到平地，連狗都敢蝦佢。","佢虎落平陽，畀狗蝦。"],
+["lei5 jyu4 tiu3 lung4 mun4","san1 gaa3 baak3 pui5","傳說鯉魚跳得過龍門就會化成龍。","佢考入名校，鯉魚跳龍門，身價百倍。"],
+["jing1 mou5 hok6 sit3","jan4 wan4 jik6 wan4","鸚鵡學人講嘢，人講咩佢講咩，自己唔明意思。","佢鸚鵡學舌，人云亦云，冇自己意見。"],
+["gau2 gap1","tiu3 coeng4","狗畀人逼到埋牆角，急起嚟連牆都跳得過。","逼得佢太緊，狗急跳牆，小心佢反撲。"],
+["fu2 duk6","bat1 sik6 zi2","俗語「虎毒不食子」：老虎幾咁兇猛，都唔會食自己啲仔女。","虎毒不食子，佢點會害自己個仔。"],
+["gai1 ming4 gau2 dou6","pong4 mun4 zo2 dou6","出自《史記》孟嘗君故事：門客靠學雞鳴同扮狗偷嘢，先救到孟嘗君逃出生天。","佢靠雞鳴狗盜，旁門左道上位。"],
+["daa2 laan6 saa1 pun4","man6 dou3 duk1","沙盆打爛，裂紋「璺」到篤（底），「璺」諧音「問」。","佢打爛沙盆，問到篤，唔問清楚唔收手。"],
+["waa6 gung1 zai2","waa6 ceot1 coeng4","畫公仔畫到連腸都畫埋出嚟，清楚到冇得再清楚。","唔使畫公仔畫出腸，講到咁白。"],
+["gai1 daan2 pung3 sek6 tau4","zi6 bat1 loeng6 lik6","雞蛋去撞石頭，一撞就爛，力量懸殊，點會撞得贏？","佢雞蛋碰石頭，自不量力。"],
+["ngau4 pei4 dang1 lung4","dim2 gik6 dou1 m4 ming4","牛皮做嘅燈籠又厚又實，點極入面都唔光。","解釋咗好多次，佢牛皮燈籠，點極都唔明。"],
+["sap6 ng5 zek3 diu3 tung2 daa2 seoi2","cat1 soeng5 baat3 haa6","俗語「十五個吊桶打水，七上八下」：十五隻吊桶喺井度打水，七隻上、八隻落。","等緊消息，佢十五隻吊桶打水，七上八下。"],
+["tit3 syu6 hoi1 faa1","naan4 dak1 jat1 gin3","鐵樹（蘇鐵）要好多年先開一次花，甚至唔開花，極罕有。","佢肯請食飯，鐵樹開花，難得一見。"],
+["zi2 lou5 fu2","ngoi6 koeng4 zung1 gon1","紙紮嘅老虎望落好兇猛，其實一篤就穿。","佢紙老虎，外強中乾，唔使驚。"],
+["jim2 ji5 dou6 ling4","zi6 hei1 hei1 jan4","出自《呂氏春秋》：偷鈴鐺嘅人掩住自己對耳，以為人哋都聽唔到。","佢掩耳盜鈴，自欺欺人。"],
+["hak1 zau1 kau4 gim3","m4 sik1 bin3 tung1","出自《呂氏春秋》：楚人喺船邊刻個記號嚟搵跌落水嘅劍，船行咗都唔知。","佢刻舟求劍，唔識變通，用舊方法做新嘢。"],
+["bat6 miu4 zo6 zoeng2","juk6 cuk1 bat1 daat6","出自《孟子》：農夫嫌禾苗生得慢，逐棵拔高啲，結果禾苗全部枯死。","教細路唔好拔苗助長，欲速不達。"],
+["maai5 duk6 waan4 zyu1","m4 sik1 fo3","出自《韓非子》：有人買咗靚盒裝住嘅珍珠，最後退返珍珠、留返個盒。","佢買櫝還珠，唔識貨。"],
+["laan6 nai4","fu4 m4 soeng5 bik1","爛泥太軟，點扶都扶唔上牆壁。","佢爛泥扶唔上壁，點幫都冇用。"],
+["jat1 nap1 lou5 syu2 si2","gaau2 waai6 jat1 bou1 zuk1","成煲粥只要跌一粒老鼠屎落去，成煲都唔食得。","一粒老鼠屎，搞壞一煲粥，佢累死成隊人。"],
+["sap6 zek3 sau2 zi2","jau5 coeng4 jau5 dyun2","十隻手指伸出嚟，隻隻長短都唔同。","十隻手指有長有短，唔好要求個個一樣。"],
+["bun3 gan1","baat3 loeng2","舊制一斤有十六兩，半斤即係八兩，兩者一樣咁重。","佢哋兩個半斤八兩，一樣咁差。"],
+["jat1 go3 baa1 zoeng2","paak3 m4 hoeng2","得一隻手掌，點拍都拍唔響。","一個巴掌拍唔響，兩邊都有責任。"],
+["haam4 jyu2","faan1 saang1","鹹魚本來係死魚醃製而成，居然翻生返。","盤生意鹹魚翻生，估唔到。"],
+["po3 geng3","naan4 cung4 jyun4","鏡打爛咗，好難再拼返完整；「破鏡重圓」本係重逢典故，但破裂關係始終難復原。","感情破裂，破鏡難重圓。"],
+["gwo3 kiu4","cau1 baan2","人哋過完橋就即刻抽走塊板，同「過河拆橋」同義。","佢利用完人就過橋抽板，好無情。"],
+["seoi2 gwo3 aap3 bui3","m4 lau4 han4","水喺鴨背流過，一啲痕跡都唔留，鴨毛唔吸水。","佢聽完就算，水過鴨背，唔留痕。"],
+["ziu3 jiu1 geng3","jyun4 jing4 bat1 lou6","傳說照妖鏡一照，妖怪即刻現返原形。","喺事實面前，照妖鏡一照，原形畢露。"],
+["luk6 jyut6 fei1 soeng1","jau5 jyun1 cing4","出自元代關漢卿《竇娥冤》：竇娥蒙冤，臨刑發誓會有六月飛霜等異象。","六月飛霜，有冤情，天都睇唔過眼。"],
+["bun3 je6 sik6 wong4 gwaa1","m4 zi1 tau4 mei5","半夜摸黑食黃瓜，咬落去都唔知邊頭打邊頭。","佢對件事半夜食黃瓜，唔知頭尾。"],
+["taai3 seoi3 tau4 soeng6 dung6 tou2","m4 zi1 sei2 wut6","民間信仰太歲係凶神，喺佢頭上動土即係自尋死路。","你敢惹佢？太歲頭上動土，唔知死活。"],
+["zeng2 seoi2","m4 faan6 ho4 seoi2","井水同河水各有源頭，互不相干；俗語「井水不犯河水」。","大家井水唔犯河水，各做各嘅。"],
+["daai6 hoi2 laau4 zam1","naan4 soeng6 gaa1 naan4","喺大海入面撈返一支針，機會微乎其微。","咁多人入面搵佢，大海撈針，難上加難。"],
+["syut3 soeng6 gaa1 soeng1","wo6 bat1 daan1 hang4","落雪之後再加霜，凍上加凍；成語「雪上加霜」。","佢失業之後又病埋，雪上加霜，禍不單行。"],
+["lok6 zeng2","haa6 sek6","人哋跌咗落井，唔救佢之餘仲要掟石落去；成語「落井下石」。","佢落井下石，趁人有難加多一腳。"],
+["fo2 soeng6","gaa1 jau4","火燒緊仲要淋油落去，火只會越燒越大。","你唔好火上加油，令件事更激。"],
+["syut3 zung1","sung3 taan3","落雪咁凍嘅時候送炭俾人取暖，係最及時嘅幫助。","佢雪中送炭，喺我最難嗰陣幫我。"],
+["sam1 hau2 gwaa3 so2 si4","hoi1 sam1","鎖匙用嚟開鎖，心口掛住鎖匙即隨時「開心」，純粹玩雙關。","佢成日心口掛鎖匙，開心到不得了。"],
+["si2 haang1 fong3 zaa3 daan2","gik1 hei2 gung1 fan5","喺屎坑放炸彈，屎糞四濺，「公糞」諧音「公憤」。","佢做啲咁嘅事，屎坑放炸彈，激起公憤。"],
+["po3 fu2 cam4 zau1","bui3 seoi2 jat1 zin3","出自《史記》：項羽渡江之後鑿沉船隻、打爛飯煲（釜），表明唔打贏就唔返嚟。","今次破釜沉舟，背水一戰，冇退路。"],
+["bui3 seoi2 jat1 zin3","mou5 teoi3 lou6","出自《史記》：韓信背住河水列陣，士兵冇路可退，唯有死戰，結果大勝。","今場波背水一戰，冇退路。"],
+["si3 min6 co2 go1","gu1 laap6 mou4 wun4","出自《史記》：項羽被圍垓下，四面都傳嚟楚軍歌聲，以為楚地盡失，軍心盡散。","佢四面楚歌，孤立無援。"],
+["baa3 wong4 bit6 gei1","saang1 lei4 sei2 bit6","出自《史記》：項羽兵敗，同愛妾虞姬訣別，虞姬自刎殉情。","嗰幕霸王別姬，生離死別，好感人。"],
+["cou2 muk6 gaai1 bing1","ji4 san4 ji4 gwai2","出自《晉書》淝水之戰：苻堅兵敗，望到山上草木都以為係敵兵。","佢嚇到草木皆兵，疑神疑鬼。"],
+["zi2 soeng6 taam4 bing1","jau5 gong2 mou5 zou6","出自《史記》：趙括熟讀兵書講到頭頭是道，真打仗就全軍覆沒。","佢紙上談兵，有講冇做。"],
+["jyun4 bik1 gwai1 ziu6","mat6 gwai1 jyun4 zyu2","出自《史記》：藺相如出使秦國，保住和氏璧，完整無缺帶返趙國。","借你嘅書完璧歸趙，物歸原主。"],
+["fu6 ging1 cing2 zeoi6","zi1 co3 nang4 goi2","出自《史記》：廉頗知道錯怪藺相如，孭住荊條上門認錯。","佢負荊請罪，知錯能改，值得原諒。"],
+["mou4 seoi6 zi6 zin3","zi6 gou3 fan5 jung5","出自《史記》：毛遂自己推薦自己，跟平原君出使楚國，成功說服楚王出兵。","冇人肯去，佢毛遂自薦，自告奮勇。"],
+["teoi3 bei6 saam1 se3","gong2 dak1 ceot1 zou6 dak1 dou3","出自《左傳》：晉文公承諾他日兩軍相遇會退兵九十里（三舍），後來果然兌現。","佢退避三舍，講得出做得到。"],
+["seon4 mong4 ci2 hon4","seon4 ci2 soeng1 ji1","出自《左傳》：嘴唇冇咗，牙齒就會凍親；比喻兩者互相依存。","兩間公司唇亡齒寒，唇齒相依。"],
+["tou3 sei2 gau2 paang1","se3 mo4 saat3 leoi4","出自《史記》：兔仔捉晒之後，獵狗冇用就要畀人烹嚟食；比喻功成之後踢走功臣。","公司成功之後兔死狗烹，卸磨殺驢。"],
+["gaau2 tou3 saam1 fat1","lau4 jau5 hau6 lou6","出自《戰國策》：馮諼為孟嘗君營造三窟；狡猾嘅兔仔有三個竇避開獵人。","佢狡兔三窟，留有後路。"],
+["wai4 ngai6 gau3 ziu6","sing1 dung1 gik1 sai1","出自《史記》：孫臏唔直接救趙，反而攻打魏國都城，逼魏軍返嚟自救。","佢圍魏救趙，聲東擊西。"],
+["hung4 mun4 jin3","siu3 leoi5 cong4 dou1","出自《史記》：項羽喺鴻門設宴請劉邦，席間項莊舞劍，實則想刺殺劉邦。","嗰餐飯係鴻門宴，笑裡藏刀。"],
+["ming4 sau1 zaan6 dou6","am3 dou6 can4 cong1","出自韓信典故：劉邦表面派人修棧道，暗地裡派韓信偷襲陳倉。","佢明修棧道，暗渡陳倉。"],
+["kwaa3 haa6 zi1 juk6","nang4 wat1 nang4 san1","出自《史記》：韓信後生嗰陣受屠夫之子威逼，甘願喺佢胯下爬過去。","佢忍得胯下之辱，能屈能伸。"],
+["sing4 jaa5 siu1 ho4","baai6 jaa5 siu1 ho4","韓信靠蕭何推薦先得到重用，最後又因為蕭何獻計而被殺。","佢成也蕭何，敗也蕭何。"],
+["tou4 jyun4 git3 ji6","tung4 saang1 gung6 sei2","出自《三國演義》：劉備、關羽、張飛喺桃園結拜為兄弟，誓言同生共死。","佢哋桃園結義，同生共死。"],
+["saam1 gu3 maau4 lou4","sing4 ji3 sap6 zuk1","出自《三國演義》及諸葛亮《出師表》：劉備三次親自去隆中請諸葛亮出山。","佢三顧茅廬，誠意十足，先請到高手。"],
+["hung1 sing4 gai3","heoi1 zoeng1 sing1 sai3","出自《三國演義》：諸葛亮兵力空虛嗰陣，大開城門喺城樓彈琴，嚇退司馬懿。","佢擺空城計，虛張聲勢。"],
+["lin4 waan4 gai3","jat1 waan4 kau3 jat1 waan4","出自《三國演義》：王允用貂蟬離間董卓同呂布，一個計接住一個計。","佢嘅連環計，一環扣一環。"],
+["mei5 jan4 gai3","jing1 hung4 naan4 gwo3 mei5 jan4 gwaan1","美人計係三十六計之一，用美色做餌，令對方沉迷而中計。","英雄難過美人關，佢中咗美人計。"],
+["daan1 dou1 fu6 wui6","gu1 san1 faan6 him2","出自《三國演義》：關羽只帶一把刀、幾個隨從，去赴魯肅嘅宴會，全身而退。","佢單刀赴會，孤身犯險。"]
+];
+EXTRA.forEach(function(e,i){ if(DATA[i]){ DATA[i].jq=e[0]; DATA[i].ja=e[1]; DATA[i].o=e[2]; DATA[i].e=e[3]; } });
+let weeklyInfo=store.get('weekly',{key:'',best:0,plays:0});
+let missionInfo=store.get('missions',{date:'',prog:{},done:{},stars:0,allDone:false});
+renderGallery();
+</script>
+<script>
+/* ===== 新功能：朗讀 / 提示 / 語音 / 連勝 / 徽章 / 收藏 / 錯題 / 分類 / 闖關 / 自訂 / 分享 ===== */
+let toastTimer=null;
+function toast(msg){ let t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(toastTimer); toastTimer=setTimeout(()=>{t.style.display='none'},2600); }
+function dateStr(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function refreshCounts(){ document.getElementById('stat-total').textContent=ALL().length; document.getElementById('gal-count').textContent=ALL().length; }
+function renderHomeStats(){
+  document.getElementById('streak-days').textContent='連勝 '+streakInfo.count+' 日';
+  document.getElementById('streak-badges').textContent='🏅 '+badgesGot.length;
+  if(progress.bestStreak) document.getElementById('stat-streak').textContent=progress.bestStreak;
+  refreshCounts();
+}
+function touchStreak(){
+  let today=dateStr(new Date());
+  if(streakInfo.last===today){ renderHomeStats(); return; }
+  let y=new Date(); y.setDate(y.getDate()-1);
+  streakInfo.count = streakInfo.last===dateStr(y) ? streakInfo.count+1 : 1;
+  streakInfo.last=today; saveAll(); renderHomeStats(); checkBadges(false);
+}
+
+/* --- 廣東話朗讀 --- */
+let voiceZh=null;
+function pickVoice(){ try{ let vs=window.speechSynthesis.getVoices(); voiceZh=vs.find(v=>/yue/i.test(v.lang))||vs.find(v=>/zh[-_]HK/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null; }catch(e){} }
+if('speechSynthesis' in window){ pickVoice(); try{ window.speechSynthesis.onvoiceschanged=pickVoice; }catch(e){} }
+function speakText(t){
+  if(!('speechSynthesis' in window)){ toast('呢部裝置唔支援朗讀'); return; }
+  try{
+    window.speechSynthesis.cancel();
+    let u=new SpeechSynthesisUtterance(t); u.lang='yue-Hant-HK'; if(voiceZh) u.voice=voiceZh; u.rate=.92;
+    window.speechSynthesis.speak(u);
+  }catch(e){ toast('朗讀開唔到'); }
+}
+function speakCurrent(){
+  if(!state.cur) return;
+  if(window.missionEvent) missionEvent('speak',state.cur);
+  let it=state.cur;
+  if(state.answered) speakText(it.q+'。答案係：'+it.a+'。'+it.m);
+  else speakText(it.q+'。估下，下半句係咩呢？');
+}
+
+/* --- 提示：逐字揭開 --- */
+function useHint(){
+  if(state.answered||!state.cur) return;
+  let a=state.cur.a;
+  state.hintStage++;
+  let hr=document.getElementById('hint-reveal'); hr.className='hint-reveal show';
+  if(state.hintStage>=a.length){ hr.textContent='💡 成個答案開估：'+a+'（下次試下唔用提示！）'; }
+  else { let blanks=''; for(let i=state.hintStage;i<a.length;i++) blanks+='＿'; hr.textContent='💡 提示（開咗 '+state.hintStage+' / '+a.length+' 個字）：'+a.slice(0,state.hintStage)+blanks; }
+  document.getElementById('btn-hint').textContent='💡 再提示 ('+Math.min(state.hintStage,a.length)+'/'+a.length+')';
+}
+
+/* --- 語音答題 --- */
+function startVoice(){
+  let vs=document.getElementById('voice-status');
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ vs.style.display='block'; vs.textContent='呢個瀏覽器唔支援語音輸入，試下用 Chrome 開嚟玩，或者直接㩒答案。'; return; }
+  if(state.answered||!state.cur) return;
+  try{
+    let recog=new SR(); recog.lang='yue-Hant-HK'; recog.interimResults=false; recog.maxAlternatives=3;
+    vs.style.display='block'; vs.textContent='🎤 聽緊…講出你估嘅下半句啦';
+    recog.onresult=function(e){
+      let texts=[]; for(let i=0;i<e.results[0].length;i++) texts.push(e.results[0][i].transcript);
+      let norm=function(s){ return (s||'').replace(/[\s，。、！？,.!?：:；;「」『』（）()·]/g,''); };
+      let target=norm(state.cur.a);
+      let hit=texts.some(function(t){ let n=norm(t); return n===target||n.indexOf(target)>=0||(n.length>=2&&target.indexOf(n)>=0); });
+      if(hit){
+        vs.textContent='🎤 你講咗：「'+texts[0]+'」— 對中答案！';
+        let btns=document.querySelectorAll('.choice');
+        for(let i=0;i<btns.length;i++){ if(btns[i].textContent.indexOf(state.cur.a)>=0){ btns[i].click(); break; } }
+      } else {
+        vs.textContent='🎤 你講咗：「'+texts[0]+'」— 同答案唔完全對，睇下選項再揀，或者再講多次。';
+      }
+    };
+    recog.onerror=function(e){ vs.style.display='block'; vs.textContent='語音輸入出咗問題（'+e.error+'），可以再試或者直接㩒答案。'; };
+    recog.start();
+  }catch(err){ vs.style.display='block'; vs.textContent='開唔到語音輸入，直接㩒答案啦。'; }
+}
+
+/* --- 收藏 --- */
+function toggleFav(x){
+  let id=itemId(x); let i=favs.indexOf(id);
+  if(i>=0){ favs.splice(i,1); toast('已取消收藏'); } else { favs.push(id); toast('⭐ 已收藏，去收藏夾隨時睇返'); if(window.missionEvent) missionEvent('fav',x); }
+  saveAll(); checkBadges(false);
+}
+function toggleFavCurrent(){ if(!state.cur) return; toggleFav(state.cur); updateFavBtn(); }
+function updateFavBtn(){
+  let b=document.getElementById('btn-fav'); if(!b||!state.cur) return;
+  let on=favs.indexOf(itemId(state.cur))>=0;
+  b.textContent=on?'⭐ 已收藏':'☆ 收藏'; b.classList.toggle('on',on);
+}
+function listItemEl(x,fromWrong){
+  let d=document.createElement('div'); d.className='list-item';
+  let isFav=favs.indexOf(itemId(x))>=0;
+  d.innerHTML='<strong>'+escHtml(x.q)+'</strong> —— <span class="ans">'+escHtml(x.a)+'</span> <button class="fav-btn" title="收藏">'+(isFav?'⭐':'☆')+'</button>'+(x.jq?'<div class="jyut">'+escHtml(x.jq)+' —— '+escHtml(x.ja)+'</div>':'')+'<p>'+escHtml(x.m)+extraHtml(x)+'</p><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="mini-btn act-speak">🔊 朗讀</button>'+(fromWrong?'<button class="mini-btn act-ok">✓ 識咗，移出錯題本</button>':'')+'<button class="mini-btn act-report">🚩 報錯</button></div>';
+  d.querySelector('.fav-btn').onclick=function(){ toggleFav(x); renderWrong(); renderFavs(); };
+  d.querySelector('.act-speak').onclick=function(){ speakText(x.q+'。答案係：'+x.a+'。'+x.m); };
+  d.querySelector('.act-report').onclick=function(){ openReport(x); };
+  let okb=d.querySelector('.act-ok');
+  if(okb) okb.onclick=function(){ wrongBook=wrongBook.filter(function(i){return i!==itemId(x)}); saveAll(); renderWrong(); toast('已移出錯題本，叻！'); };
+  return d;
+}
+function renderFavs(){
+  let box=document.getElementById('fav-list'); if(!box) return;
+  let items=ALL().filter(function(x){ return favs.indexOf(itemId(x))>=0; });
+  box.innerHTML=items.length?'':'<p style="color:var(--muted);text-align:center;padding:16px">未有收藏。玩嗰陣撳「☆ 收藏」，或者喺圖鑑撳星星就得。</p>';
+  items.forEach(function(x){ box.appendChild(listItemEl(x,false)); });
+}
+
+/* --- 錯題本 --- */
+function addWrong(item){ let id=itemId(item); if(wrongBook.indexOf(id)<0){ wrongBook.push(id); saveAll(); } }
+function renderWrong(){
+  let box=document.getElementById('wrong-list'); if(!box) return;
+  let items=ALL().filter(function(x){ return wrongBook.indexOf(itemId(x))>=0; });
+  document.getElementById('wrong-count').textContent=items.length;
+  box.innerHTML=items.length?'':'<p style="color:var(--muted);text-align:center;padding:16px">暫時冇錯題，犀利！答錯嘅題會自動收嚟呢度。</p>';
+  items.forEach(function(x){ box.appendChild(listItemEl(x,true)); });
+  document.getElementById('btn-wrong-start').style.display=items.length?'block':'none';
+}
+function clearWrong(){ wrongBook=[]; saveAll(); renderWrong(); toast('錯題本已清空'); }
+
+/* --- 分類挑戰 --- */
+function renderCats(){
+  let box=document.getElementById('cat-list'); if(!box) return;
+  box.innerHTML='';
+  let meta={'日常':'🏠','諧音':'🔤','動物':'🐾','人物':'🎭'};
+  ['日常','諧音','動物','人物'].forEach(function(c){
+    let n=ALL().filter(function(x){ return x.c===c; }).length;
+    let b=document.createElement('button'); b.className='mode';
+    b.innerHTML='<div class="icon">'+meta[c]+'</div><h3>'+c+'類</h3><p>共 '+n+' 句，隨機抽 10 題挑戰。</p>';
+    b.onclick=function(){ startGame('category',{cat:c}); };
+    box.appendChild(b);
+  });
+}
+
+/* --- 闖關地圖 --- */
+function renderLevels(){
+  let box=document.getElementById('level-list'); if(!box) return;
+  box.innerHTML='';
+  LEVELS.forEach(function(lv,i){
+    let n=i+1;
+    let unlocked=n<=progress.level;
+    let done=(n<progress.level)||(n===LEVELS.length&&progress.finishedAll);
+    let b=document.createElement('button'); b.className='level'+(unlocked?'':' locked');
+    b.innerHTML='<div class="lv-num">'+(done?'✓':n)+'</div><div><h4>第 '+n+' 關 · '+lv.name+'</h4><p>'+lv.desc+'</p></div><div class="lv-state">'+(done?'🏆':unlocked?'▶️':'🔒')+'</div>';
+    if(unlocked) b.onclick=function(){ startGame('level',{level:n}); };
+    box.appendChild(b);
+  });
+}
+
+/* --- 成就徽章 --- */
+const BADGES=[
+ {id:'first',icon:'🌱',name:'初試啼聲',desc:'完成第一場遊戲',test:function(p){return p.games>=1}},
+ {id:'games10',icon:'🎮',name:'熟手技工',desc:'累積完成 10 場遊戲',test:function(p){return p.games>=10}},
+ {id:'correct100',icon:'💯',name:'百題斬',desc:'累積答啱 100 題',test:function(p){return p.totalCorrect>=100}},
+ {id:'streak5',icon:'🔥',name:'連對五連鞭',desc:'單場連對 5 題',test:function(p){return p.bestStreak>=5}},
+ {id:'streak8',icon:'⚡',name:'勢如破竹',desc:'單場連對 8 題',test:function(p){return p.bestStreak>=8}},
+ {id:'timed10',icon:'⏱️',name:'快手快腦',desc:'計時挑戰一場答啱 10 題',test:function(p){return p.bestTimed>=10}},
+ {id:'daily1',icon:'📅',name:'每日一題',desc:'答啱一次每日一題',test:function(p){return Object.keys(p.dailyDone).length>=1}},
+ {id:'level3',icon:'🗺️',name:'過關斬將',desc:'闖關地圖解鎖到第 3 關',test:function(p){return p.level>=3}},
+ {id:'levelall',icon:'👑',name:'歇後語大師',desc:'闖關地圖 6 關全部通關',test:function(p){return !!p.finishedAll}},
+ {id:'streak3d',icon:'📆',name:'三日連勝',desc:'連續 3 日嚟玩',test:function(p,s){return s.count>=3}},
+ {id:'streak7d',icon:'🗓️',name:'一週連勝',desc:'連續 7 日嚟玩',test:function(p,s){return s.count>=7}},
+ {id:'custom1',icon:'✍️',name:'出題人',desc:'加一題自訂題目入題庫',test:function(){return customQ.length>=1}},
+ {id:'fav10',icon:'⭐',name:'收藏家',desc:'收藏 10 句歇後語',test:function(){return favs.length>=10}},
+ {id:'weekly1',icon:'🏆',name:'每週挑戰者',desc:'完成一次每週挑戰賽',test:function(){return weeklyInfo.plays>=1}},
+ {id:'mission1',icon:'⭐',name:'任務達人',desc:'一日內完成晒 3 個每日任務',test:function(p,s,m){return !!(m&&m.allDone)}},
+];
+function checkBadges(announce){
+  BADGES.forEach(function(bd){
+    if(badgesGot.indexOf(bd.id)<0 && bd.test(progress,streakInfo,missionInfo)){
+      badgesGot.push(bd.id);
+      if(announce!==false) toast('🏅 解鎖新徽章：'+bd.icon+' '+bd.name);
+    }
+  });
+  saveAll();
+}
+function renderBadges(){
+  document.getElementById('badge-streak').textContent=streakInfo.count;
+  document.getElementById('badge-count').textContent=badgesGot.length+' / '+BADGES.length;
+  let box=document.getElementById('badge-list'); box.innerHTML='';
+  BADGES.forEach(function(bd){
+    let got=badgesGot.indexOf(bd.id)>=0;
+    let d=document.createElement('div'); d.className='badge'+(got?'':' locked');
+    d.innerHTML='<div class="b-icon">'+bd.icon+'</div><h4>'+bd.name+'</h4><p>'+bd.desc+'</p><p style="font-weight:800;margin-top:6px;color:'+(got?'var(--teal)':'var(--muted)')+'">'+(got?'✅ 已解鎖':'🔒 未解鎖')+'</p>';
+    box.appendChild(d);
+  });
+}
+
+/* --- 自訂題目 --- */
+function renderCustom(){
+  let box=document.getElementById('custom-list'); if(!box) return;
+  box.innerHTML=customQ.length?'':'<p style="color:var(--muted);text-align:center;padding:12px">未有自訂題目，加返幾句你識嘅歇後語落嚟啦。</p>';
+  customQ.forEach(function(x,i){
+    let d=document.createElement('div'); d.className='list-item';
+    d.innerHTML='<strong>'+escHtml(x.q)+'</strong> —— <span class="ans">'+escHtml(x.a)+'</span><p>'+escHtml(x.m)+'</p><div style="margin-top:8px"><button class="mini-btn">🗑️ 刪除呢題</button></div>';
+    d.querySelector('button').onclick=function(){ customQ.splice(i,1); saveAll(); renderCustom(); refreshCounts(); toast('已刪除'); };
+    box.appendChild(d);
+  });
+  document.getElementById('btn-custom-start').style.display=customQ.length>=4?'block':'none';
+  document.getElementById('custom-note').textContent=customQ.length<4?('而家有 '+customQ.length+' 句自訂題目，加夠 4 句就可以開一場自訂挑戰。'):('而家有 '+customQ.length+' 句自訂題目，可以開自訂挑戰啦！');
+}
+function addCustom(){
+  let q=document.getElementById('cf-q').value.trim(), a=document.getElementById('cf-a').value.trim(), m=document.getElementById('cf-m').value.trim(), c=document.getElementById('cf-c').value;
+  if(!q||!a||!m){ toast('上半句、下半句同意解釋都要填晒呀'); return; }
+  if(ALL().some(function(x){ return x.q===q; })){ toast('呢句已經喺題庫入面啦'); return; }
+  customQ.push({q:q,a:a,m:m,c:c,d:2,custom:true});
+  saveAll();
+  document.getElementById('cf-q').value=''; document.getElementById('cf-a').value=''; document.getElementById('cf-m').value='';
+  renderCustom(); refreshCounts(); checkBadges();
+  toast('✅ 已加入題庫，而家共 '+ALL().length+' 題');
+}
+
+/* --- 分享成績圖卡 --- */
+function makeShareCard(){
+  if(!lastResult){ toast('玩完一場先有成績圖卡'); return; }
+  let cv=document.createElement('canvas'); cv.width=900; cv.height=1100;
+  let g=cv.getContext('2d');
+  g.fillStyle='#FFF6E9'; g.fillRect(0,0,900,1100);
+  g.fillStyle='#D93A2B'; g.fillRect(0,0,900,26);
+  g.fillStyle='#FFB020'; g.fillRect(0,26,900,14);
+  g.fillStyle='#0E7569'; g.fillRect(0,40,900,10);
+  g.textAlign='center'; g.fillStyle='#1E1A16';
+  g.font='900 62px "Noto Serif TC", serif';
+  g.fillText('廣東話歇後語大挑戰',450,175);
+  g.font='700 42px "Noto Sans TC", sans-serif'; g.fillStyle='#D93A2B';
+  g.fillText(lastResult.title,450,300);
+  g.font='900 210px "Noto Sans TC", sans-serif'; g.fillStyle='#1E1A16';
+  g.fillText(''+lastResult.score,450,570);
+  g.font='700 46px "Noto Sans TC", sans-serif';
+  g.fillText('分',450,650);
+  g.font='500 40px "Noto Sans TC", sans-serif'; g.fillStyle='#6B5E52';
+  g.fillText('答啱 '+lastResult.correct+' 題 · 最高連對 '+lastResult.streak+' 題',450,745);
+  g.fillText('模式：'+lastResult.modeName,450,815);
+  g.font='500 34px "Noto Sans TC", sans-serif';
+  g.fillText(new Date().toLocaleDateString('zh-HK',{year:'numeric',month:'long',day:'numeric'})+' · 每日連勝 '+streakInfo.count+' 日 · 徽章 '+badgesGot.length+' 枚',450,895);
+  g.font='700 38px "Noto Sans TC", sans-serif'; g.fillStyle='#0E7569';
+  g.fillText('你又識幾多句？一齊嚟挑戰！',450,1000);
+  let url=cv.toDataURL('image/png');
+  window._shareUrl=url;
+  let area=document.getElementById('share-area'); area.style.display='block';
+  area.innerHTML='<img src="'+url+'" alt="我的成績圖卡"><div style="display:flex;gap:10px;margin-top:10px"><a href="'+url+'" download="guangdong-xiehouyu-score.png" style="flex:1;display:flex;align-items:center;justify-content:center;background:var(--teal);color:#fff;border-radius:999px;padding:15px;font-size:16px;font-weight:900;text-decoration:none;min-height:52px">⬇️ 下載圖卡</a><button class="btn btn-red" style="flex:1;margin-top:0;width:auto" onclick="shareCardNative()">📤 分享</button></div><p class="note">下載圖卡之後，就可以貼去 WhatsApp / IG 畀朋友睇。</p>';
+  area.scrollIntoView({behavior:'smooth'});
+}
+async function shareCardNative(){
+  try{
+    if(window._shareUrl && navigator.canShare){
+      let res=await fetch(window._shareUrl); let blob=await res.blob();
+      let f=new File([blob],'guangdong-xiehouyu-score.png',{type:'image/png'});
+      if(navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:'廣東話歇後語大挑戰'}); return; }
+    }
+    if(navigator.share){ await navigator.share({title:'廣東話歇後語大挑戰',text:'我啱啱玩完廣東話歇後語大挑戰，你又識幾多句？'}); return; }
+  }catch(e){}
+  toast('請先下載圖卡，再去 WhatsApp / IG 分享');
+}
+
+/* --- 初始化 --- */
+refreshCounts();
+renderHomeStats();
+checkBadges(false);
+</script>
+<script>
+/* ===== 新功能 2：每週挑戰賽 / 每日任務 / 進度備份 / 打印練習紙 / PWA 離線安裝 ===== */
+
+/* --- 每週挑戰賽：以 ISO 週數做種子，成週題組固定，星期一換新 --- */
+function weekKey(d){
+  d=d||new Date();
+  let t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+  let day=(t.getUTCDay()+6)%7;
+  t.setUTCDate(t.getUTCDate()-day+3);
+  let firstThu=new Date(Date.UTC(t.getUTCFullYear(),0,4));
+  let fday=(firstThu.getUTCDay()+6)%7;
+  firstThu.setUTCDate(firstThu.getUTCDate()-fday+3);
+  let wk=1+Math.round((t-firstThu)/(7*24*3600*1000));
+  return t.getUTCFullYear()+'-W'+String(wk).padStart(2,'0');
+}
+function seededRand(seed){
+  let h=2166136261;
+  for(let i=0;i<seed.length;i++){ h^=seed.charCodeAt(i); h=Math.imul(h,16777619); }
+  return function(){ h=Math.imul(h^h>>>15,2246822507); h=Math.imul(h^h>>>13,3266489909); return ((h^h>>>16)>>>0)/4294967296; };
+}
+function weeklyList(){
+  let rnd=seededRand('weekly-'+weekKey());
+  let pool=DATA.slice();
+  for(let i=pool.length-1;i>0;i--){ let j=Math.floor(rnd()*(i+1)); let t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
+  return pool.slice(0,10);
+}
+function recordWeekly(){
+  let k=weekKey();
+  if(weeklyInfo.key!==k){ weeklyInfo.key=k; weeklyInfo.best=0; }
+  weeklyInfo.plays=(weeklyInfo.plays||0)+1;
+  if(state.score>weeklyInfo.best) weeklyInfo.best=state.score;
+  store.set('weekly',weeklyInfo);
+  updateWeeklyCard();
+}
+function updateWeeklyCard(){
+  let el=document.getElementById('weekly-desc'); if(!el) return;
+  let best=(weeklyInfo.key===weekKey())?weeklyInfo.best:0;
+  el.textContent='逢星期一換新題組，10 題限時 120 秒。'+(best>0?('本週最佳：'+best+' 分，再嚟破紀錄！'):'本週未挑戰，快嚟攞本週最佳！');
+}
+
+/* --- 每日任務：每日以日期做種子揀 3 個，完成賺星 --- */
+const MISSION_POOL=[
+ {id:'c5',icon:'🎯',name:'答啱 5 題',type:'correct',target:5,stars:3},
+ {id:'c10',icon:'🎯',name:'答啱 10 題',type:'correct',target:10,stars:5},
+ {id:'g1',icon:'🏁',name:'完成 1 場遊戲',type:'finish',target:1,stars:2},
+ {id:'g2',icon:'🏁',name:'完成 2 場遊戲',type:'finish',target:2,stars:4},
+ {id:'d1',icon:'📅',name:'答啱今日嘅每日一題',type:'daily',target:1,stars:4},
+ {id:'t5',icon:'⏱️',name:'計時挑戰答啱 5 題',type:'timed',target:5,stars:4},
+ {id:'f1',icon:'⭐',name:'收藏 1 句歇後語',type:'fav',target:1,stars:2},
+ {id:'s1',icon:'🔊',name:'用朗讀聽 1 句',type:'speak',target:1,stars:2},
+ {id:'w2',icon:'📕',name:'錯題重溫答啱 2 題',type:'wrong',target:2,stars:4},
+ {id:'l5',icon:'🗺️',name:'闖關模式答啱 5 題',type:'level',target:5,stars:4}
+];
+function todaysMissions(){
+  let rnd=seededRand('missions-'+dateStr(new Date()));
+  let pool=MISSION_POOL.slice();
+  for(let i=pool.length-1;i>0;i--){ let j=Math.floor(rnd()*(i+1)); let t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
+  return pool.slice(0,3);
+}
+function ensureMissionDay(){
+  let today=dateStr(new Date());
+  if(missionInfo.date!==today){ missionInfo={date:today,prog:{},done:{},stars:missionInfo.stars||0,allDone:false}; store.set('missions',missionInfo); }
+}
+function missionEvent(type,item){
+  ensureMissionDay();
+  let changed=false;
+  todaysMissions().forEach(function(m){
+    if(missionInfo.done[m.id]) return;
+    let hit=false;
+    if(m.type===type) hit=true;
+    else if(m.type==='daily'&&type==='correct'&&state.mode==='daily') hit=true;
+    else if(m.type==='timed'&&type==='correct'&&state.mode==='timed') hit=true;
+    else if(m.type==='wrong'&&type==='correct'&&state.mode==='wrong') hit=true;
+    else if(m.type==='level'&&type==='correct'&&state.mode==='level') hit=true;
+    if(!hit) return;
+    missionInfo.prog[m.id]=(missionInfo.prog[m.id]||0)+1; changed=true;
+    if(missionInfo.prog[m.id]>=m.target){
+      missionInfo.done[m.id]=true; missionInfo.stars=(missionInfo.stars||0)+m.stars;
+      toast('⭐ 任務完成：「'+m.name+'」 +'+m.stars+' 星！');
+    }
+  });
+  let all=todaysMissions().every(function(m){ return missionInfo.done[m.id]; });
+  if(all&&!missionInfo.allDone){ missionInfo.allDone=true; setTimeout(function(){ toast('🎉 今日 3 個任務全部完成，勁！'); },700); }
+  if(changed||all){ store.set('missions',missionInfo); renderMissions(); checkBadges(false); }
+}
+function renderMissions(){
+  ensureMissionDay();
+  let box=document.getElementById('mission-list'); if(!box) return;
+  let st=document.getElementById('star-total'); if(st) st.textContent=missionInfo.stars||0;
+  box.innerHTML='';
+  todaysMissions().forEach(function(m){
+    let p=Math.min(missionInfo.prog[m.id]||0,m.target);
+    let done=!!missionInfo.done[m.id];
+    let d=document.createElement('div'); d.className='mission'+(done?' done':'');
+    d.innerHTML='<div class="m-icon">'+m.icon+'</div><div class="m-body"><div class="m-name">'+(done?'✅ ':'')+m.name+'</div><div class="m-bar"><i style="width:'+(p/m.target*100)+'%"></i></div><div class="m-prog">進度 '+p+' / '+m.target+'</div></div><div class="m-reward">'+(done?'已賺 ⭐':'⭐ +'+m.stars)+'</div>';
+    box.appendChild(d);
+  });
+}
+
+/* --- 進度備份：匯出／匯入 JSON --- */
+const BACKUP_KEYS=['custom','favs','wrong','progress','streak','badges','weekly','missions'];
+function exportBackup(){
+  let data={};
+  BACKUP_KEYS.forEach(function(k){ let v=localStorage.getItem('xhy_'+k); if(v!==null){ try{ data[k]=JSON.parse(v); }catch(e){} } });
+  let payload={app:'guangdong-xiehouyu',version:1,exportedAt:new Date().toISOString(),data:data};
+  let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  let url=URL.createObjectURL(blob);
+  let a=document.createElement('a'); a.href=url; a.download='xiehouyu-backup-'+dateStr(new Date())+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); },2000);
+  toast('💾 備份已匯出，收好個 JSON 檔呀');
+}
+function importBackup(input){
+  let f=input.files&&input.files[0]; input.value='';
+  if(!f) return;
+  let r=new FileReader();
+  r.onload=function(){
+    try{
+      let p=JSON.parse(r.result);
+      if(!p||p.app!=='guangdong-xiehouyu'||!p.data) throw new Error('bad');
+      let n=0;
+      BACKUP_KEYS.forEach(function(k){ if(p.data[k]!==undefined){ store.set(k,p.data[k]); n++; } });
+      if(!n) throw new Error('empty');
+      customQ=store.get('custom',[]);
+      favs=store.get('favs',[]);
+      wrongBook=store.get('wrong',[]);
+      progress=store.get('progress',{level:1,games:0,totalCorrect:0,bestStreak:0,bestTimed:0,dailyDone:{},finishedAll:false});
+      streakInfo=store.get('streak',{last:'',count:0});
+      badgesGot=store.get('badges',[]);
+      weeklyInfo=store.get('weekly',{key:'',best:0,plays:0});
+      missionInfo=store.get('missions',{date:'',prog:{},done:{},stars:0,allDone:false});
+      refreshCounts(); renderHomeStats(); renderMissions(); updateWeeklyCard(); renderGallery(); checkBadges(false);
+      toast('✅ 匯入成功，進度返晒嚟！');
+      showView('home');
+    }catch(e){ toast('⚠️ 呢個檔案唔係有效備份，匯入唔到'); }
+  };
+  r.readAsText(f);
+}
+
+/* --- 家長打印練習紙 --- */
+function makeWorksheet(){
+  let cat=document.getElementById('ps-cat').value;
+  let n=parseInt(document.getElementById('ps-count').value,10)||20;
+  let pool=ALL().filter(function(x){ return cat==='all'||x.c===cat; });
+  let list=shuffle(pool).slice(0,Math.min(n,pool.length));
+  if(!list.length){ toast('呢個分類暫時冇題目'); return; }
+  let dateTxt=new Date().toLocaleDateString('zh-HK',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+  let h='<h1>廣東話歇後語練習紙</h1><div style="font-size:13px;color:#333">睇上半句，喺橫線寫出下半句。唔識嗰陣，可以讀下粵語拼音，再諗下個畫面。</div>';
+  h+='<div class="ps-meta"><span>姓名：＿＿＿＿＿＿＿＿</span><span>日期：'+dateTxt+'</span><span>分類：'+(cat==='all'?'全部':cat)+'</span><span>得分：＿＿ / '+list.length+'</span></div>';
+  list.forEach(function(x,i){
+    h+='<div class="ps-q"><b>'+(i+1)+'.</b> '+escHtml(x.q)+' ——'+(x.jq?'<div class="ps-jyut">粵拼：'+escHtml(x.jq)+'</div>':'')+'<div class="ps-line"></div></div>';
+  });
+  h+='<div class="ps-foot">小貼士：寫完之後，同家長一齊對最後一頁嘅答案，順便讀一次例句，學識點樣用呢句歇後語。</div>';
+  h+='<div class="ps-key"><h1>答案頁（家長用）</h1>';
+  list.forEach(function(x,i){
+    h+='<p><b>'+(i+1)+'.</b> '+escHtml(x.q)+' —— <b>'+escHtml(x.a)+'</b>'+(x.ja?'（粵拼：'+escHtml(x.ja)+'）':'')+'<br>意思：'+escHtml(x.m)+(x.e?'<br>例句：'+escHtml(x.e):'')+'</p>';
+  });
+  h+='</div>';
+  document.getElementById('print-sheet').innerHTML=h;
+  document.getElementById('print-preview').innerHTML=h;
+  window._sheetHtml=sheetStandalone(h);
+  showView('print');
+  toast('🖨️ 練習紙已生成！');
+}
+function sheetStandalone(inner){
+  return '<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>廣東話歇後語練習紙</title><style>body{font-family:"Noto Sans TC",sans-serif;color:#000;padding:16px;max-width:760px;margin:0 auto}h1{font-size:24px;margin:0 0 4px}.ps-meta{display:flex;gap:26px;font-size:14px;margin:10px 0 16px;flex-wrap:wrap}.ps-q{margin:0 0 20px;font-size:16px;line-height:1.9;page-break-inside:avoid}.ps-line{border-bottom:1.5px solid #999;height:24px}.ps-jyut{color:#444;font-size:12.5px}.ps-key{page-break-before:always}.ps-key p{font-size:14px;line-height:1.8;margin:0 0 10px}.ps-foot{font-size:12px;color:#555;margin-top:18px}</style></head><body>'+inner+'</body></html>';
+}
+function downloadWorksheet(){
+  if(!window._sheetHtml){ toast('先生成練習紙'); return; }
+  let blob=new Blob([window._sheetHtml],{type:'text/html'});
+  let url=URL.createObjectURL(blob);
+  let a=document.createElement('a'); a.href=url; a.download='xiehouyu-worksheet.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); },2000);
+  toast('⬇️ 練習紙已下載，用瀏覽器開嚟列印就得');
+}
+
+/* --- PWA 離線安裝 --- */
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredInstall=e; updateInstallUI(); });
+window.addEventListener('appinstalled',function(){ deferredInstall=null; updateInstallUI(); toast('✅ 已加到主畫面，離線都玩得！'); });
+function isStandalone(){ try{ return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true; }catch(e){ return false; } }
+function updateInstallUI(){
+  let btn=document.getElementById('btn-install'); if(!btn) return;
+  let how=document.getElementById('install-how');
+  if(isStandalone()){ btn.textContent='✅ 已安裝，離線都玩得'; btn.disabled=true; if(how) how.style.display='none'; }
+  else if(deferredInstall){ btn.textContent='📲 加到主畫面'; btn.disabled=false; if(how) how.style.display='none'; }
+  else { btn.textContent='📲 點樣加到主畫面？'; btn.disabled=false; }
+}
+function installApp(){
+  if(deferredInstall){
+    /* BeforeInstallPromptEvent 嘅安裝提示方法（唔係 window 對話框） */
+    let showPrompt=deferredInstall.prompt;
+    showPrompt.call(deferredInstall);
+    deferredInstall.userChoice.then(function(){ deferredInstall=null; updateInstallUI(); });
+    return;
+  }
+  let how=document.getElementById('install-how');
+  if(how){ how.style.display='block'; how.scrollIntoView({behavior:'smooth',block:'center'}); }
+}
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
+  });
+}
+
+/* --- 初始化 --- */
+ensureMissionDay();
+renderMissions();
+updateWeeklyCard();
+updateInstallUI();
+checkBadges(false);
+</script>
+<script>
+/* ===== 線上功能：全球排行榜 / 報錯通道 / 每日一題伺服器同步 / 玩法統計 =====
+   全部經 /api/* 讀寫。後端未部署嗰陣，相關功能會顯示「未連線／未有數據」，
+   唔會用本地分數冒充全球數據；遊戲本身唔受影響，照玩。 */
+const API_BASE='/api';
+const API_MODE_NAMES={practice:'練習模式',timed:'計時挑戰',weekly:'每週挑戰賽',daily:'每日一題',battle:'朋友對戰',hard:'高手亂鬥',category:'分類挑戰',wrong:'錯題重溫',level:'闖關地圖',custom:'自訂挑戰'};
+function apiFetch(path,opts,timeoutMs){
+  opts=opts||{}; timeoutMs=timeoutMs||6000;
+  let ctrl=('AbortController' in window)?new AbortController():null;
+  if(ctrl) opts.signal=ctrl.signal;
+  let to=ctrl?setTimeout(function(){ try{ctrl.abort()}catch(e){} },timeoutMs):null;
+  return fetch(API_BASE+path,opts).then(function(r){ if(to)clearTimeout(to); return r; },function(err){ if(to)clearTimeout(to); throw err; });
+}
+function apiJson(path,opts,timeoutMs){
+  return apiFetch(path,opts,timeoutMs).then(function(r){
+    if(!r||!r.ok) throw new Error('http');
+    return r.json();
+  });
+}
+
+/* --- 每日一題：先經 /api/daily 攞當日題目（全球同一題），攞唔到就用返本地日期種子 --- */
+function loadRemoteDaily(){
+  apiJson('/daily',{},4500).then(function(j){
+    if(!j) return;
+    let idx=-1;
+    if(typeof j.index==='number') idx=j.index;
+    else if(j.questionIndex!=null&&!isNaN(+j.questionIndex)) idx=+j.questionIndex;
+    else if(j.question&&j.question.q) idx=ALL().findIndex(function(x){ return x.q===j.question.q; });
+    else if(j.q) idx=ALL().findIndex(function(x){ return x.q===j.q; });
+    if(idx>=0&&idx<ALL().length){
+      dailyRemoteIdx=idx;
+      let p=document.getElementById('daily-preview');
+      if(p) p.textContent='今日一題已經由伺服器同步，全球玩家今日都係同一題。答啱會有專屬評語，每日只出一題，過咗今日就換新題。';
+    }
+  }).catch(function(){ /* 後備：本地日期種子，dailyPick() 會自動處理 */ });
+}
+
+/* --- 全球排行榜 --- */
+function loadBoard(){
+  let box=document.getElementById('board-list'); if(!box) return;
+  let note=document.getElementById('board-note');
+  box.innerHTML='<p class="api-wait">連接緊全球排行榜…</p>';
+  if(note) note.style.display='none';
+  apiJson('/leaderboard',{},6000).then(function(j){
+    let rows=[];
+    if(Array.isArray(j)) rows=j;
+    else if(j){ rows=j.entries||j.top||j.leaderboard||j.scores||[]; }
+    rows=rows.slice(0,10);
+    if(!rows.length){
+      box.innerHTML='';
+      if(note){ note.style.display='block'; note.innerHTML='🏆 排行榜暫時未有分數。玩一場計時挑戰或者闖關，喺結果頁上傳你嘅分數，隨時做到第一名！'; }
+      return;
+    }
+    box.innerHTML='';
+    let medals=['🥇','🥈','🥉'];
+    rows.forEach(function(r,i){
+      let name=r.nickname||r.name||'無名高手';
+      let mode=r.mode?(API_MODE_NAMES[r.mode]||r.mode):'';
+      let date=r.date||(r.createdAt?String(r.createdAt).slice(0,10):'');
+      let d=document.createElement('div'); d.className='board-row';
+      d.innerHTML='<div class="rk">'+(medals[i]||(i+1))+'</div><div class="who"><b>'+escHtml(name)+'</b><span>'+escHtml([mode,date].filter(Boolean).join(' · '))+'</span></div><div class="sc">'+(+r.score||0)+'<small>分</small></div>';
+      box.appendChild(d);
+    });
+  }).catch(function(){
+    box.innerHTML='';
+    if(note){ note.style.display='block'; note.innerHTML='⚠️ <b>未連線</b>：全球排行榜後端（/api/leaderboard）暫時未部署或者連接唔到，所以顯示唔到全球排名。呢度唔會顯示本地分數冒充全球排名；後端上線之後，頭 10 名就會出現喺呢度。你照樣可以玩，玩完計時挑戰／闖關嗰陣再試上傳。'; }
+  });
+}
+function showUploadPanel(){
+  let p=document.getElementById('upload-panel'); if(!p) return;
+  let ok=(state.mode==='timed'||state.mode==='level');
+  p.style.display=ok?'block':'none';
+  if(!ok) return;
+  document.getElementById('upload-form').style.display='block';
+  let st=document.getElementById('upload-status'); st.style.display='none'; st.textContent='';
+  document.getElementById('upload-score-num').textContent=state.score;
+  let saved=store.get('nickname','');
+  let inp=document.getElementById('lb-name');
+  if(saved&&!inp.value) inp.value=saved;
+}
+function uploadScore(){
+  let st=document.getElementById('upload-status');
+  let name=(document.getElementById('lb-name').value||'').trim();
+  st.style.display='block';
+  if(!name){ st.textContent='請先入一個暱稱先可以上傳（唔使真名，作個花名就得）。'; return; }
+  store.set('nickname',name);
+  st.textContent='上傳緊…';
+  apiJson('/leaderboard',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nickname:name,score:state.score,correct:state.correct,mode:state.mode,level:state.level||0,date:dateStr(new Date())})},6000)
+  .then(function(){
+    document.getElementById('upload-form').style.display='none';
+    st.innerHTML='✅ <b>已上傳！</b>去 <a href="#" onclick="showView(\'board\');return false;">全球排行榜</a> 睇下你排第幾。';
+  })
+  .catch(function(){
+    st.textContent='⚠️ 未連線：排行榜後端暫時未部署，分數上傳唔到。分數唔會儲存喺本地冒充全球分數，後端上線之後再上傳啦。';
+  });
+}
+
+/* --- 報錯通道 --- */
+let reportItem=null, reportType='錯字';
+function openReport(x){
+  if(!x) return;
+  reportItem=x; reportType='錯字';
+  document.querySelectorAll('.rep-chip').forEach(function(c,i){ c.classList.toggle('on',i===0); });
+  document.getElementById('report-q').textContent=x.q+' —— '+x.a;
+  document.getElementById('report-note').value='';
+  document.getElementById('report-form').style.display='block';
+  let st=document.getElementById('report-status'); st.style.display='none'; st.textContent='';
+  document.getElementById('report-close2').style.display='none';
+  document.getElementById('report-modal').style.display='flex';
+}
+function closeReport(){ document.getElementById('report-modal').style.display='none'; }
+function setReportType(el,t){
+  reportType=t;
+  document.querySelectorAll('.rep-chip').forEach(function(c){ c.classList.remove('on'); });
+  el.classList.add('on');
+}
+function submitReport(){
+  if(!reportItem) return;
+  let st=document.getElementById('report-status');
+  st.style.display='block'; st.textContent='送出緊…';
+  apiJson('/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:reportItem.q,answer:reportItem.a,type:reportType,note:document.getElementById('report-note').value.trim(),date:dateStr(new Date())})},6000)
+  .then(function(){
+    document.getElementById('report-form').style.display='none';
+    st.innerHTML='✅ <b>已收到</b>，多謝你報錯！我哋會核對「'+escHtml(reportItem.q)+'」呢題嘅「'+escHtml(reportType)+'」問題，改好之後會隨題庫更新推出。';
+    document.getElementById('report-close2').style.display='block';
+  })
+  .catch(function(){
+    st.textContent='⚠️ 未連線：報錯後端（/api/report）暫時未部署，呢次報錯送唔出住。後端上線之後再報啦，唔好意思。';
+  });
+}
+document.getElementById('report-modal').addEventListener('click',function(e){ if(e.target===this) closeReport(); });
+
+/* --- 玩法統計：每場完結送出一次；統計頁經 /api/stats 讀 --- */
+function postStats(){
+  try{
+    let correct=(state.mode==='battle')?((state.p1+state.p2)/10):state.correct;
+    let payload={mode:state.mode,questions:state.ansTotal||0,correct:correct,wrong:(state.wrongIds||[])};
+    apiFetch('/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)},4000).catch(function(){});
+  }catch(e){}
+}
+function loadStats(){
+  let box=document.getElementById('stats-body'); if(!box) return;
+  box.innerHTML='<p class="api-wait">載入緊玩法統計…</p>';
+  apiJson('/stats',{},6000).then(function(j){
+    if(!j) throw new Error('empty');
+    let totalGames=(j.totalGames!=null?j.totalGames:j.totalPlays);
+    let totalAnswers=(j.totalAnswers!=null?j.totalAnswers:j.totalQuestions);
+    if(totalGames==null&&totalAnswers==null&&!j.byMode&&!j.modes) throw new Error('empty');
+    let h='';
+    h+='<div class="stats" style="margin-top:0"><div class="stat"><b>'+(totalGames!=null?totalGames:'—')+'</b><span>總遊玩次數</span></div><div class="stat"><b>'+(totalAnswers!=null?totalAnswers:'—')+'</b><span>總答題數</span></div><div class="stat"><b>'+((j.byMode||j.modes)?Object.keys(j.byMode||j.modes).length:'—')+'</b><span>有數據模式</span></div></div>';
+    let byMode=j.byMode||j.modes||{};
+    let keys=Object.keys(byMode);
+    if(keys.length){
+      h+='<div style="background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:6px 16px 12px;margin-top:6px"><h3 style="margin:12px 0 2px;font-size:16px">各模式遊玩次數</h3>';
+      keys.sort(function(a,b){ return (byMode[b]||0)-(byMode[a]||0); }).forEach(function(k){
+        h+='<div class="stat-row"><span>'+escHtml(API_MODE_NAMES[k]||k)+'</span><b>'+byMode[k]+' 次</b></div>';
+      });
+      h+='</div>';
+    }
+    let hardest=j.hardest||j.hardestQuestions||[];
+    if(hardest.length){
+      h+='<div style="background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:6px 16px 12px;margin-top:12px"><h3 style="margin:12px 0 2px;font-size:16px">😵 答錯率最高嘅 10 題</h3>';
+      hardest.slice(0,10).forEach(function(it,i){
+        let q=it.q||it.question||''; let a=it.a||it.answer||'';
+        let rate=(it.wrongRate!=null?it.wrongRate:(it.rate!=null?it.rate:null));
+        let rateTxt=(rate==null?'—':(rate<=1?Math.round(rate*100):Math.round(rate))+'%');
+        let tries=(it.attempts!=null?it.attempts:(it.plays!=null?it.plays:null));
+        h+='<div class="hard-row"><div class="hr-top"><span><b>'+(i+1)+'.</b> '+escHtml(q)+(a?' —— <span style="color:var(--red);font-weight:800">'+escHtml(a)+'</span>':'')+'</span><span class="hr-rate">'+rateTxt+'</span></div>'+(tries!=null?'<div style="font-size:12px;color:var(--muted)">共被答過 '+tries+' 次</div>':'')+'</div>';
+      });
+      h+='</div>';
+    }
+    box.innerHTML=h||'<div class="api-off">📊 統計後端有回應，但暫時未有數據。</div>';
+  }).catch(function(){
+    box.innerHTML='<div class="api-off">📊 <b>未有數據</b>：玩法統計後端（/api/stats）暫時未部署或者連接唔到，所以未有全球統計數字。後端上線之後，呢度會顯示總遊玩次數、總答題數、各模式遊玩次數，同答錯率最高嘅 10 題。</div>';
+  });
+}
+
+/* --- 初始化：嘗試同步伺服器每日一題 --- */
+loadRemoteDaily();
+</script>
+</body>
+</html>

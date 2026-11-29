@@ -1,0 +1,32 @@
+{
+  "background_color": "#FFF6E9",
+  "description": "200 句地道廣東話歇後語：練習、計時、對戰、闖關、每週挑戰賽，附粵拼、典故同例句。免費玩，唔使開帳戶。",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "zh-Hant-HK",
+  "name": "廣東話歇後語大挑戰",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "歇後語大挑戰",
+  "start_url": "./index.html",
+  "theme_color": "#D93A2B"
+}
