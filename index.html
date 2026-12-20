@@ -250,7 +250,7 @@ button{font-family:inherit;cursor:pointer}
 
     <div class="streak-card">
       <div class="flame">🔥</div>
-      <div><b id="streak-days">連勝 0 日</b><div style="font-size:13px;opacity:.85">每日嚟玩一次，keep 住條連勝鏈，儲埋成就徽章！</div></div>
+      <div><b id="streak-days">連勝 0 日</b><div style="font-size:13px;opacity:.85">每日完成一場先計連勝（開咗唔玩完唔計），keep 住條連勝鏈，儲埋成就徽章！</div></div>
       <div style="margin-left:auto;text-align:center;flex:0 0 auto"><div style="font-size:22px" id="streak-badges">🏅 0</div><div style="font-size:11px;opacity:.8">已解鎖徽章</div></div>
     </div>
 
@@ -312,7 +312,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="daily-banner">
       <h3>📅 每日一題 · <span id="daily-date"></span></h3>
       <p id="daily-preview">今日嗰題已經準備好，答啱會有專屬評語。每日只出一題，過咗今日就換新題。</p>
-      <button onclick="startGame('daily')">挑戰今日一題 →</button>
+      <button id="daily-btn" onclick="startGame('daily')">挑戰今日一題 →</button>
     </div>
 
     <div class="section-title">點玩？</div>
@@ -440,7 +440,7 @@ button{font-family:inherit;cursor:pointer}
   <section id="view-wrong" class="view">
     <div style="padding-top:20px">
       <h2 style="margin:0 0 4px;font-size:26px">錯題本 📕</h2>
-      <p style="color:var(--muted);margin:0 0 14px;font-size:14px;line-height:1.6">答錯過嘅題會自動收嚟呢度，而家有 <b id="wrong-count">0</b> 題。識咗嗰題可以移出錯題本。</p>
+      <p style="color:var(--muted);margin:0 0 14px;font-size:14px;line-height:1.6">答錯過嘅題會自動收嚟呢度，而家有 <b id="wrong-count">0</b> 題；每題會顯示錯咗幾多次同最近答錯日期。喺錯題重溫答啱，嗰題會自動移出錯題本；亦可以撳「識咗」手動移出。</p>
       <button class="btn btn-red" id="btn-wrong-start" style="display:none;margin:0 0 14px" onclick="startGame('wrong')">開始重溫練習 →</button>
       <div id="wrong-list"></div>
       <button class="btn btn-ghost" onclick="clearWrong()">清空錯題本</button>
@@ -465,7 +465,7 @@ button{font-family:inherit;cursor:pointer}
       <p style="color:var(--muted);margin:0 0 12px;font-size:14px;line-height:1.6">已解鎖 <b id="badge-count">0</b> 個徽章。</p>
       <div class="streak-card" style="margin:0 0 14px">
         <div class="flame">🔥</div>
-        <div><b>每日連勝 <span id="badge-streak">0</span> 日</b><div style="font-size:13px;opacity:.85">每日嚟玩最少一場，連勝就唔會斷。斷咗就要由 1 日重新計過。</div></div>
+        <div><b>每日連勝 <span id="badge-streak">0</span> 日</b><div style="font-size:13px;opacity:.85">每日完成最少一場（開咗唔玩完唔計），連勝就唔會斷。斷咗就要由 1 日重新計過。</div></div>
       </div>
       <div class="badges" id="badge-list"></div>
       <button class="btn btn-ghost" onclick="showView('home')">← 返主頁</button>
@@ -516,10 +516,16 @@ button{font-family:inherit;cursor:pointer}
 
       <div class="tool-card">
         <h3>💾 進度備份 · 匯出／匯入</h3>
-        <p>將分數、連勝、徽章、收藏、錯題、自訂題目同星星打包成一個 JSON 檔。換手機嗰陣，喺新機匯入返就得，進度唔會唔見。</p>
+        <p>將分數、連勝、徽章、收藏、錯題（連錯嘅次數／日期）、每日一題紀錄、自訂題目同星星打包成一個 JSON 檔。換手機嗰陣，喺新機匯入返就得，進度唔會唔見。</p>
         <button class="btn btn-teal" style="margin-top:12px" onclick="exportBackup()">⬇️ 匯出備份 JSON</button>
         <button class="btn btn-ghost" onclick="document.getElementById('import-file').click()">⬆️ 匯入備份 JSON</button>
         <input type="file" id="import-file" accept=".json,application/json" style="display:none" onchange="importBackup(this)">
+      </div>
+
+      <div class="tool-card">
+        <h3>🧹 重設全部進度</h3>
+        <p>將分數、連勝、徽章、收藏、錯題本、每日一題紀錄、自訂題目、每週成績、每日任務同星星全部清走，由零開始。清走之後冇得復原，建議先匯出備份 JSON。</p>
+        <button class="btn btn-ghost" style="margin-top:12px;color:var(--red);border-color:var(--red)" onclick="resetAllProgress()">🧹 重設全部進度</button>
       </div>
 
       <div class="tool-card">
@@ -842,14 +848,47 @@ let store={get(k,d){try{let v=localStorage.getItem('xhy_'+k);return v?JSON.parse
 let customQ=store.get('custom',[]);
 let favs=store.get('favs',[]);
 let wrongBook=store.get('wrong',[]);
-let progress=store.get('progress',{level:1,games:0,totalCorrect:0,bestStreak:0,bestTimed:0,dailyDone:{},finishedAll:false});
+let wrongMeta=store.get('wrongMeta',{}); /* 每題錯題紀錄：{id:{count,first,last}}，舊版只有 wrongBook 清單都兼容 */
+if(!wrongMeta||typeof wrongMeta!=='object'||Array.isArray(wrongMeta)) wrongMeta={};
+let progress=store.get('progress',{level:1,games:0,totalCorrect:0,bestStreak:0,bestTimed:0,dailyDone:{},dailyResults:{},finishedAll:false});
+progress.dailyDone=progress.dailyDone||{}; progress.dailyResults=progress.dailyResults||{}; /* 舊進度未有 dailyResults 都補返 */
 let streakInfo=store.get('streak',{last:'',count:0});
 let badgesGot=store.get('badges',[]);
 function ALL(){return DATA.concat(customQ)}
 function itemId(x){return x.q+'|'+x.a}
 function escHtml(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function extraHtml(x){ if(!x||!x.o) return ''; return '<span class="extra-box"><span class="ex-k">📜 典故出處</span><br>'+escHtml(x.o)+'<br><span class="ex-k">💬 例句</span><br>'+escHtml(x.e)+'</span>'; }
-function saveAll(){store.set('custom',customQ);store.set('favs',favs);store.set('wrong',wrongBook);store.set('progress',progress);store.set('streak',streakInfo);store.set('badges',badgesGot)}
+function saveAll(){store.set('custom',customQ);store.set('favs',favs);store.set('wrong',wrongBook);store.set('wrongMeta',wrongMeta);store.set('progress',progress);store.set('streak',streakInfo);store.set('badges',badgesGot)}
+/* --- 每日一題：答完即鎖定，結果（啱／錯、分數、題目）存入 progress.dailyResults --- */
+function dailyResultFor(date){
+  if(progress.dailyResults&&progress.dailyResults[date]) return progress.dailyResults[date];
+  if(progress.dailyDone&&progress.dailyDone[date]) return {date:date,correct:true,score:0,q:'',a:'',legacy:true}; /* 舊版只記低答啱日子 */
+  return null;
+}
+function recordDailyResult(item,ok,score){
+  let date=state.dailyDate||dateStr(new Date());
+  progress.dailyResults=progress.dailyResults||{};
+  if(progress.dailyResults[date]) return progress.dailyResults[date]; /* 已鎖定，唔覆寫 */
+  let r={date:date,correct:!!ok,score:score||0,q:item?item.q:'',a:item?item.a:'',completedAt:new Date().toISOString()};
+  progress.dailyResults[date]=r;
+  if(ok){ progress.dailyDone=progress.dailyDone||{}; progress.dailyDone[date]=true; }
+  saveAll(); renderDailyBanner();
+  return r;
+}
+function renderDailyBanner(){
+  let btn=document.getElementById('daily-btn'); let p=document.getElementById('daily-preview');
+  if(!btn||!p) return;
+  let r=dailyResultFor(dateStr(new Date()));
+  if(r){
+    btn.disabled=true; btn.style.opacity='.65'; btn.style.cursor='not-allowed';
+    btn.textContent=r.correct?'✅ 今日已完成 · 答啱咗':'🔒 今日已完成 · 聽日再嚟';
+    p.innerHTML='今日結果已儲存：'+(r.correct?'✅ 答啱':'❌ 答錯')+(r.q?'「'+escHtml(r.q)+' —— '+escHtml(r.a)+'」':'（舊紀錄）')+(r.score?'（'+r.score+' 分）':'')+'。每日只可以答一次，聽日先有新題。';
+  }else{
+    btn.disabled=false; btn.style.opacity=''; btn.style.cursor='';
+    btn.textContent='挑戰今日一題 →';
+    if(p.textContent.indexOf('今日結果已儲存')>=0) p.textContent='今日嗰題已經準備好，答啱會有專屬評語。每日只出一題，過咗今日就換新題。';
+  }
+}
 const LEVELS=[
  {n:5,pass:4,test:x=>x.d===1,name:'熱身灣',desc:'簡單題熱身，5 題答啱 4 題過關'},
  {n:8,pass:6,test:x=>x.c==='動物',name:'動物園',desc:'全部動物題，8 題答啱 6 題過關'},
@@ -860,7 +899,7 @@ const LEVELS=[
 ];
 let lastResult=null;
 
-let state={mode:'practice',list:[],idx:0,score:0,correct:0,streak:0,bestStreak:0,answered:false,timer:null,timeLeft:60,p1:0,p2:0,turn:1,lastMode:'practice',best:0,cat:null,level:0,cur:null,hintStage:0,lastOpt:null,ansTotal:0,wrongIds:[]};
+let state={mode:'practice',list:[],idx:0,score:0,correct:0,streak:0,bestStreak:0,answered:false,timer:null,timeLeft:60,p1:0,p2:0,turn:1,lastMode:'practice',best:0,cat:null,level:0,cur:null,hintStage:0,lastOpt:null,ansTotal:0,wrongIds:[],dailyDate:null};
 let galCat='all';
 
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -876,7 +915,7 @@ function showView(v){
   document.querySelectorAll('.view').forEach(e=>e.classList.remove('active'));
   document.getElementById('view-'+v).classList.add('active');
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('on'));
-  if(v==='home'){document.getElementById('nav-home').classList.add('on');renderHomeStats();if(window.renderMissions)renderMissions();if(window.updateWeeklyCard)updateWeeklyCard();}
+  if(v==='home'){document.getElementById('nav-home').classList.add('on');renderHomeStats();renderDailyBanner();if(window.renderMissions)renderMissions();if(window.updateWeeklyCard)updateWeeklyCard();}
   if(v==='gallery'){document.getElementById('nav-gallery').classList.add('on');renderGallery()}
   if(v==='levels'){document.getElementById('nav-levels').classList.add('on');renderLevels()}
   if(v==='badges'){document.getElementById('nav-badges').classList.add('on');renderBadges()}
@@ -891,6 +930,8 @@ function showView(v){
 }
 function startGame(mode,opt){
   opt=opt||{};
+  if(mode==='daily'&&dailyResultFor(dateStr(new Date()))){ renderDailyBanner(); toast('今日每日一題已經完成咗，結果已儲存，聽日再嚟啦！'); showView('home'); return; }
+  state.dailyDate=(mode==='daily')?dateStr(new Date()):null;
   state.mode=mode; state.lastMode=mode; state.lastOpt=opt; state.idx=0; state.score=0; state.correct=0; state.streak=0; state.bestStreak=0; state.p1=0; state.p2=0; state.turn=1; state.level=opt.level||0; state.cat=opt.cat||null; state.ansTotal=0; state.wrongIds=[];
   clearInterval(state.timer);
   let pool=ALL();
@@ -905,7 +946,7 @@ function startGame(mode,opt){
   else if(mode==='level'){ let lv=LEVELS[state.level-1]; state.list=shuffle(pool.filter(x=>lv.test(x))).slice(0,lv.n); }
   else if(mode==='custom') state.list=shuffle(customQ).slice(0,10);
   if(!state.list.length){ toast('呢個模式暫時冇題目'); return; }
-  touchStreak();
+  /* 連勝喺完成一場（finishGame／答完每日一題）先計，開局唔計 */
   const labels={practice:'🎯 練習模式',timed:'⏱️ 計時挑戰 · 60秒',weekly:'🏆 每週挑戰賽 · 限時 120 秒',daily:'📅 每日一題',battle:'👥 朋友對戰',hard:'🔥 高手亂鬥',category:'🗂️ 分類挑戰 · '+(opt.cat||''),wrong:'📕 錯題重溫',level:'🗺️ 闖關 · 第 '+state.level+' 關 '+(LEVELS[state.level-1]?LEVELS[state.level-1].name:''),custom:'✍️ 自訂題目挑戰'};
   document.getElementById('quiz-mode-label').textContent=labels[mode];
   document.getElementById('quiz-timer').style.display=(mode==='timed'||mode==='weekly')?'inline-block':'none';
@@ -981,13 +1022,15 @@ function answer(btn,opt,item){
     let pts=state.mode==='timed'?10+Math.max(0,Math.floor(state.timeLeft/10)):10;
     state.score+=pts; state.correct++; state.streak++; state.bestStreak=Math.max(state.bestStreak,state.streak);
     if(state.mode==='battle'){ if(state.turn===1)state.p1+=10; else state.p2+=10; }
-    fb.className='feedback show ok'; fb.innerHTML='<b>✅ 啱晒！+'+pts+' 分'+(state.streak>=3?' · 🔥 連對 '+state.streak+' 題！':'')+'</b><p><b>'+escHtml(item.q)+' —— '+escHtml(item.a)+'</b>'+(item.ja?'<br><span style="font-size:13px;font-weight:600">粵拼：'+escHtml(item.ja)+'</span>':'')+'<br>'+escHtml(item.m)+'</p>'+extraHtml(item);
+    let removedWrong=(state.mode==='wrong')?removeWrong(item):false;
+    fb.className='feedback show ok'; fb.innerHTML='<b>✅ 啱晒！+'+pts+' 分'+(state.streak>=3?' · 🔥 連對 '+state.streak+' 題！':'')+'</b><p><b>'+escHtml(item.q)+' —— '+escHtml(item.a)+'</b>'+(item.ja?'<br><span style="font-size:13px;font-weight:600">粵拼：'+escHtml(item.ja)+'</span>':'')+'<br>'+escHtml(item.m)+'</p>'+extraHtml(item)+(removedWrong?'<p style="font-size:12px;opacity:.8">🎉 重溫答啱，呢題已自動移出錯題本。</p>':'');
     if(window.missionEvent) missionEvent('correct',item);
   }else{
     state.streak=0;
     addWrong(item);
-    fb.className='feedback show no'; fb.innerHTML='<b>❌ 唔啱，正確答案係「'+escHtml(item.a)+'」</b><p><b>'+escHtml(item.q)+' —— '+escHtml(item.a)+'</b>'+(item.ja?'<br><span style="font-size:13px;font-weight:600">粵拼：'+escHtml(item.ja)+'</span>':'')+'<br>'+escHtml(item.m)+'</p>'+extraHtml(item)+'<p style="font-size:12px;opacity:.8">📕 呢題已經收咗入錯題本，之後可以重溫。</p>';
+    fb.className='feedback show no'; fb.innerHTML='<b>❌ 唔啱，正確答案係「'+escHtml(item.a)+'」</b><p><b>'+escHtml(item.q)+' —— '+escHtml(item.a)+'</b>'+(item.ja?'<br><span style="font-size:13px;font-weight:600">粵拼：'+escHtml(item.ja)+'</span>':'')+'<br>'+escHtml(item.m)+'</p>'+extraHtml(item)+'<p style="font-size:12px;opacity:.8">📕 呢題已經收咗入錯題本（錯咗 '+((wrongMeta[itemId(item)]||{}).count||1)+' 次），之後可以重溫。</p>';
   }
+  if(state.mode==='daily'){ recordDailyResult(item,ok,state.score); touchStreak(); }
   let nb=document.getElementById('next-btn'); nb.style.display='block';
   nb.textContent=(state.mode!=='timed' && state.idx>=state.list.length-1)?'睇結果 🏆':'下一題 →';
   updateScoreUI();
@@ -1008,7 +1051,8 @@ function finishGame(){
   progress.totalCorrect+= state.mode==='battle' ? (state.p1/10+state.p2/10) : state.correct;
   progress.bestStreak=Math.max(progress.bestStreak,state.bestStreak);
   if(state.mode==='timed') progress.bestTimed=Math.max(progress.bestTimed,state.correct);
-  if(state.mode==='daily'&&state.correct) progress.dailyDone[dateStr(new Date())]=true;
+  if(state.mode==='daily') recordDailyResult(state.list[0],state.correct>0,state.score);
+  touchStreak(true); /* 完成一場先計連勝；徽章提示交返下面 checkBadges() */
   let lvMsg='';
   if(state.mode==='level'){
     let lv=LEVELS[state.level-1];
@@ -1281,18 +1325,23 @@ let toastTimer=null;
 function toast(msg){ let t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(toastTimer); toastTimer=setTimeout(()=>{t.style.display='none'},2600); }
 function dateStr(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function refreshCounts(){ document.getElementById('stat-total').textContent=ALL().length; document.getElementById('gal-count').textContent=ALL().length; }
+function effectiveStreakCount(){
+  let today=dateStr(new Date()); let y=new Date(); y.setDate(y.getDate()-1);
+  return (streakInfo.last===today||streakInfo.last===dateStr(y))?(streakInfo.count||0):0; /* 斷咗就顯示 0，唔好顯示舊連勝 */
+}
 function renderHomeStats(){
-  document.getElementById('streak-days').textContent='連勝 '+streakInfo.count+' 日';
+  document.getElementById('streak-days').textContent='連勝 '+effectiveStreakCount()+' 日';
   document.getElementById('streak-badges').textContent='🏅 '+badgesGot.length;
-  if(progress.bestStreak) document.getElementById('stat-streak').textContent=progress.bestStreak;
+  document.getElementById('stat-streak').textContent=progress.bestStreak||0;
   refreshCounts();
 }
-function touchStreak(){
+/* 連勝只喺完成一場嗰陣叫呢個（finishGame／答完每日一題），開局唔計 */
+function touchStreak(quiet){
   let today=dateStr(new Date());
   if(streakInfo.last===today){ renderHomeStats(); return; }
   let y=new Date(); y.setDate(y.getDate()-1);
   streakInfo.count = streakInfo.last===dateStr(y) ? streakInfo.count+1 : 1;
-  streakInfo.last=today; saveAll(); renderHomeStats(); checkBadges(false);
+  streakInfo.last=today; saveAll(); renderHomeStats(); if(!quiet) checkBadges();
 }
 
 /* --- 廣東話朗讀 --- */
@@ -1368,12 +1417,14 @@ function updateFavBtn(){
 function listItemEl(x,fromWrong){
   let d=document.createElement('div'); d.className='list-item';
   let isFav=favs.indexOf(itemId(x))>=0;
-  d.innerHTML='<strong>'+escHtml(x.q)+'</strong> —— <span class="ans">'+escHtml(x.a)+'</span> <button class="fav-btn" title="收藏">'+(isFav?'⭐':'☆')+'</button>'+(x.jq?'<div class="jyut">'+escHtml(x.jq)+' —— '+escHtml(x.ja)+'</div>':'')+'<p>'+escHtml(x.m)+extraHtml(x)+'</p><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="mini-btn act-speak">🔊 朗讀</button>'+(fromWrong?'<button class="mini-btn act-ok">✓ 識咗，移出錯題本</button>':'')+'<button class="mini-btn act-report">🚩 報錯</button></div>';
+  let wm=fromWrong?wrongMeta[itemId(x)]:null;
+  let wrongMetaHtml=fromWrong?'<div style="font-size:12px;color:var(--muted);margin-top:4px">📕 錯咗 '+(wm&&wm.count?wm.count:'最少 1')+' 次 · 最近答錯：'+(wm&&wm.last?escHtml(wm.last):'未有紀錄（舊紀錄）')+' · 重溫答啱會自動移出</div>':'';
+  d.innerHTML='<strong>'+escHtml(x.q)+'</strong> —— <span class="ans">'+escHtml(x.a)+'</span> <button class="fav-btn" title="收藏">'+(isFav?'⭐':'☆')+'</button>'+(x.jq?'<div class="jyut">'+escHtml(x.jq)+' —— '+escHtml(x.ja)+'</div>':'')+wrongMetaHtml+'<p>'+escHtml(x.m)+extraHtml(x)+'</p><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="mini-btn act-speak">🔊 朗讀</button>'+(fromWrong?'<button class="mini-btn act-ok">✓ 識咗，移出錯題本</button>':'')+'<button class="mini-btn act-report">🚩 報錯</button></div>';
   d.querySelector('.fav-btn').onclick=function(){ toggleFav(x); renderWrong(); renderFavs(); };
   d.querySelector('.act-speak').onclick=function(){ speakText(x.q+'。答案係：'+x.a+'。'+x.m); };
   d.querySelector('.act-report').onclick=function(){ openReport(x); };
   let okb=d.querySelector('.act-ok');
-  if(okb) okb.onclick=function(){ wrongBook=wrongBook.filter(function(i){return i!==itemId(x)}); saveAll(); renderWrong(); toast('已移出錯題本，叻！'); };
+  if(okb) okb.onclick=function(){ removeWrong(x); renderWrong(); toast('已移出錯題本，叻！'); };
   return d;
 }
 function renderFavs(){
@@ -1384,7 +1435,20 @@ function renderFavs(){
 }
 
 /* --- 錯題本 --- */
-function addWrong(item){ let id=itemId(item); if(wrongBook.indexOf(id)<0){ wrongBook.push(id); saveAll(); } }
+function addWrong(item){
+  let id=itemId(item); let existed=wrongBook.indexOf(id)>=0;
+  if(!existed) wrongBook.push(id);
+  let m=wrongMeta[id]||{count:existed?1:0,first:'',last:''}; /* 舊紀錄冇次數：之前最少錯過 1 次 */
+  let today=dateStr(new Date());
+  m.count=(m.count||0)+1; if(!m.first) m.first=today; m.last=today;
+  wrongMeta[id]=m; saveAll();
+}
+function removeWrong(item){
+  let id=(typeof item==='string')?item:itemId(item); let before=wrongBook.length;
+  wrongBook=wrongBook.filter(function(i){ return i!==id; });
+  delete wrongMeta[id]; saveAll();
+  return wrongBook.length<before;
+}
 function renderWrong(){
   let box=document.getElementById('wrong-list'); if(!box) return;
   let items=ALL().filter(function(x){ return wrongBook.indexOf(itemId(x))>=0; });
@@ -1393,7 +1457,7 @@ function renderWrong(){
   items.forEach(function(x){ box.appendChild(listItemEl(x,true)); });
   document.getElementById('btn-wrong-start').style.display=items.length?'block':'none';
 }
-function clearWrong(){ wrongBook=[]; saveAll(); renderWrong(); toast('錯題本已清空'); }
+function clearWrong(){ wrongBook=[]; wrongMeta={}; saveAll(); renderWrong(); toast('錯題本已清空'); }
 
 /* --- 分類挑戰 --- */
 function renderCats(){
@@ -1435,8 +1499,8 @@ const BADGES=[
  {id:'daily1',icon:'📅',name:'每日一題',desc:'答啱一次每日一題',test:function(p){return Object.keys(p.dailyDone).length>=1}},
  {id:'level3',icon:'🗺️',name:'過關斬將',desc:'闖關地圖解鎖到第 3 關',test:function(p){return p.level>=3}},
  {id:'levelall',icon:'👑',name:'歇後語大師',desc:'闖關地圖 6 關全部通關',test:function(p){return !!p.finishedAll}},
- {id:'streak3d',icon:'📆',name:'三日連勝',desc:'連續 3 日嚟玩',test:function(p,s){return s.count>=3}},
- {id:'streak7d',icon:'🗓️',name:'一週連勝',desc:'連續 7 日嚟玩',test:function(p,s){return s.count>=7}},
+ {id:'streak3d',icon:'📆',name:'三日連勝',desc:'連續 3 日完成遊戲',test:function(){return effectiveStreakCount()>=3}},
+ {id:'streak7d',icon:'🗓️',name:'一週連勝',desc:'連續 7 日完成遊戲',test:function(){return effectiveStreakCount()>=7}},
  {id:'custom1',icon:'✍️',name:'出題人',desc:'加一題自訂題目入題庫',test:function(){return customQ.length>=1}},
  {id:'fav10',icon:'⭐',name:'收藏家',desc:'收藏 10 句歇後語',test:function(){return favs.length>=10}},
  {id:'weekly1',icon:'🏆',name:'每週挑戰者',desc:'完成一次每週挑戰賽',test:function(){return weeklyInfo.plays>=1}},
@@ -1452,7 +1516,7 @@ function checkBadges(announce){
   saveAll();
 }
 function renderBadges(){
-  document.getElementById('badge-streak').textContent=streakInfo.count;
+  document.getElementById('badge-streak').textContent=effectiveStreakCount();
   document.getElementById('badge-count').textContent=badgesGot.length+' / '+BADGES.length;
   let box=document.getElementById('badge-list'); box.innerHTML='';
   BADGES.forEach(function(bd){
@@ -1509,7 +1573,7 @@ function makeShareCard(){
   g.fillText('答啱 '+lastResult.correct+' 題 · 最高連對 '+lastResult.streak+' 題',450,745);
   g.fillText('模式：'+lastResult.modeName,450,815);
   g.font='500 34px "Noto Sans TC", sans-serif';
-  g.fillText(new Date().toLocaleDateString('zh-HK',{year:'numeric',month:'long',day:'numeric'})+' · 每日連勝 '+streakInfo.count+' 日 · 徽章 '+badgesGot.length+' 枚',450,895);
+  g.fillText(new Date().toLocaleDateString('zh-HK',{year:'numeric',month:'long',day:'numeric'})+' · 每日連勝 '+effectiveStreakCount()+' 日 · 徽章 '+badgesGot.length+' 枚',450,895);
   g.font='700 38px "Noto Sans TC", sans-serif'; g.fillStyle='#0E7569';
   g.fillText('你又識幾多句？一齊嚟挑戰！',450,1000);
   let url=cv.toDataURL('image/png');
@@ -1533,6 +1597,7 @@ async function shareCardNative(){
 /* --- 初始化 --- */
 refreshCounts();
 renderHomeStats();
+renderDailyBanner();
 checkBadges(false);
 </script>
 <script>
@@ -1635,7 +1700,7 @@ function renderMissions(){
 }
 
 /* --- 進度備份：匯出／匯入 JSON --- */
-const BACKUP_KEYS=['custom','favs','wrong','progress','streak','badges','weekly','missions'];
+const BACKUP_KEYS=['custom','favs','wrong','wrongMeta','progress','streak','badges','weekly','missions'];
 function exportBackup(){
   let data={};
   BACKUP_KEYS.forEach(function(k){ let v=localStorage.getItem('xhy_'+k); if(v!==null){ try{ data[k]=JSON.parse(v); }catch(e){} } });
@@ -1657,21 +1722,45 @@ function importBackup(input){
       if(!p||p.app!=='guangdong-xiehouyu'||!p.data) throw new Error('bad');
       let n=0;
       BACKUP_KEYS.forEach(function(k){ if(p.data[k]!==undefined){ store.set(k,p.data[k]); n++; } });
+      if(p.data.wrongMeta===undefined) store.set('wrongMeta',{}); /* 舊備份冇錯題次數紀錄，唔好留低而家嗰份 */
       if(!n) throw new Error('empty');
       customQ=store.get('custom',[]);
       favs=store.get('favs',[]);
       wrongBook=store.get('wrong',[]);
-      progress=store.get('progress',{level:1,games:0,totalCorrect:0,bestStreak:0,bestTimed:0,dailyDone:{},finishedAll:false});
+      wrongMeta=store.get('wrongMeta',{}); if(!wrongMeta||typeof wrongMeta!=='object'||Array.isArray(wrongMeta)) wrongMeta={};
+      progress=store.get('progress',{level:1,games:0,totalCorrect:0,bestStreak:0,bestTimed:0,dailyDone:{},dailyResults:{},finishedAll:false});
+      progress.dailyDone=progress.dailyDone||{}; progress.dailyResults=progress.dailyResults||{};
       streakInfo=store.get('streak',{last:'',count:0});
       badgesGot=store.get('badges',[]);
       weeklyInfo=store.get('weekly',{key:'',best:0,plays:0});
       missionInfo=store.get('missions',{date:'',prog:{},done:{},stars:0,allDone:false});
-      refreshCounts(); renderHomeStats(); renderMissions(); updateWeeklyCard(); renderGallery(); checkBadges(false);
+      refreshCounts(); renderHomeStats(); renderDailyBanner(); renderMissions(); updateWeeklyCard(); renderGallery(); renderWrong(); renderFavs(); renderCustom(); checkBadges(false);
       toast('✅ 匯入成功，進度返晒嚟！');
       showView('home');
     }catch(e){ toast('⚠️ 呢個檔案唔係有效備份，匯入唔到'); }
   };
   r.readAsText(f);
+}
+
+/* --- 重設全部進度：清走所有 xhy_ 本地紀錄（要兩次確認） --- */
+function resetAllProgress(){
+  if(!confirm('真係要重設全部進度？\n\n分數、連勝、徽章、收藏、錯題本、每日一題紀錄、自訂題目、每週成績、每日任務同星星會全部清走，唔可以復原。\n\n建議先匯出備份 JSON 先重設。')) return;
+  if(!confirm('再確認一次：全部進度清走，冇得返轉頭。真係重設？')) return;
+  clearInterval(state.timer);
+  let keys=[];
+  for(let i=0;i<localStorage.length;i++){ let k=localStorage.key(i); if(k&&k.indexOf('xhy_')===0) keys.push(k); }
+  keys.forEach(function(k){ localStorage.removeItem(k); });
+  customQ=[]; favs=[]; wrongBook=[]; wrongMeta={};
+  progress={level:1,games:0,totalCorrect:0,bestStreak:0,bestTimed:0,dailyDone:{},dailyResults:{},finishedAll:false};
+  streakInfo={last:'',count:0}; badgesGot=[];
+  weeklyInfo={key:'',best:0,plays:0};
+  missionInfo={date:'',prog:{},done:{},stars:0,allDone:false};
+  state.best=0; state.dailyDate=null; lastResult=null;
+  document.getElementById('stat-best').textContent='—';
+  refreshCounts(); renderHomeStats(); renderDailyBanner(); renderMissions(); updateWeeklyCard();
+  renderGallery(); renderWrong(); renderFavs(); renderCustom(); renderBadges();
+  showView('home');
+  toast('🧹 全部進度已重設，由零開始！');
 }
 
 /* --- 家長打印練習紙 --- */
@@ -1780,7 +1869,8 @@ function loadRemoteDaily(){
     if(idx>=0&&idx<ALL().length){
       dailyRemoteIdx=idx;
       let p=document.getElementById('daily-preview');
-      if(p) p.textContent='今日一題已經由伺服器同步，全球玩家今日都係同一題。答啱會有專屬評語，每日只出一題，過咗今日就換新題。';
+      if(p&&!dailyResultFor(dateStr(new Date()))) p.textContent='今日一題已經由伺服器同步，全球玩家今日都係同一題。答啱會有專屬評語，每日只出一題，過咗今日就換新題。';
+      renderDailyBanner();
     }
   }).catch(function(){ /* 後備：本地日期種子，dailyPick() 會自動處理 */ });
 }
